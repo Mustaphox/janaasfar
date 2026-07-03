@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>معرض الصور – وكالة الجنة للأسفار</title>
+    <meta name="description" content="استمتع بمعرض صور رحلاتنا السياحية مع وكالة الجنة للأسفار. صور حصرية من باريس، دبي، إسطنبول والمالديف." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .masonry-grid {
+            columns: 4;
+            column-gap: 16px;
+        }
+
+    .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    }
+
+    .masonry-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s;
+    }
+
+    .masonry-item:hover img {
+    transform: scale(1.05);
+    }
+
+    .masonry-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 14, 13, 0.85) 0%, transparent 60%);
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    }
+
+    .masonry-item:hover .masonry-item-overlay {
+    opacity: 1;
+    }
+
+    .masonry-item-overlay span {
+    color: white;
+    font-weight: 700;
+    }
+
+    .img-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    }
+
+    .img-tall {
+    aspect-ratio: 3/4;
+    }
+
+    .img-wide {
+    aspect-ratio: 16/9;
+    }
+
+    @media(max-width:1000px) {
+    .masonry-grid {
+    columns: 3;
+    }
+    }
+
+    @media(max-width:700px) {
+    .masonry-grid {
+    columns: 2;
+    }
+    }
+
+    @media(max-width:450px) {
+    .masonry-grid {
+    columns: 1;
+    }
+    }
+
+    .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 9000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    }
+
+    .lightbox.active {
+    display: flex;
+    }
+
+    .lightbox img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 12px;
+    }
+
+    .lightbox-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    }
+
+    .lightbox-caption {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+        <div class="preloader-text">وكالة الجنة للأسفار</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+                <div class="logo-text"><span class="name">وكالة الجنة للأسفار</span><span class="tagline">AGENCE
+                        AL-JANNA VOYAGES • TUNIS</span></div>
+            </a>
+            <div class="nav-links"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+                    href="destinations.html">الوجهات</a><a href="packages.html">العروض</a><a href="contact.html">اتصل
+                    بنا</a></div>
+            <div class="nav-cta">
+                <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div><a href="contact.html"
+                    class="btn btn-gold">احجز الآن</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">🏢 من نحن</a>
+        <a href="destinations.html">🗺️ الوجهات</a>
+        <a href="packages.html">📦 العروض</a>
+        <a href="contact.html">📞 اتصل بنا</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('images/gallery_abstract.png');"></div>
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>معرض <span>الصور</span></h1>
+                <p style="color:var(--text-muted);font-size:1.1rem;margin-bottom:16px;">لحظات لا تُنسى التقطها عملاؤنا
+                    في رحلاتهم معنا</p>
+                <div class="breadcrumb"><a href="index.html">الرئيسية</a><span class="sep"><i
+                            class="fas fa-chevron-left"></i></span><span>المعرض</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+        <div class="abs-decor abs-decor-1"></div>
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-camera"></i> معرض الصور</div>
+                <h2 class="section-title">لقطات من <span>رحلاتنا</span></h2>
+                <div class="divider"></div>
+                <p class="section-desc">كل صورة تحكي قصة جميلة. اكتشف تجارب عملائنا حول العالم</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;" class="reveal">
+                <button class="btn btn-primary" style="padding:10px 22px;border-radius:50px;font-size:0.9rem;"
+                    onclick="filterGallery('all',this)">الكل</button>
+                <button class="btn btn-outline" style="padding:10px 22px;border-radius:50px;font-size:0.9rem;"
+                    onclick="filterGallery('europe',this)">أوروبا</button>
+                <button class="btn btn-outline" style="padding:10px 22px;border-radius:50px;font-size:0.9rem;"
+                    onclick="filterGallery('gulf',this)">الخليج</button>
+                <button class="btn btn-outline" style="padding:10px 22px;border-radius:50px;font-size:0.9rem;"
+                    onclick="filterGallery('asia',this)">آسيا</button>
+                <button class="btn btn-outline" style="padding:10px 22px;border-radius:50px;font-size:0.9rem;"
+                    onclick="filterGallery('africa',this)">إفريقيا</button>
+            </div>
+
+            <!-- Masonry Gallery -->
+            <div class="masonry-grid reveal" id="galleryGrid">
+
+                <div class="masonry-item" data-gcat="europe"
+                    onclick="openLightbox('images/dest_paris.png','برج إيفل – باريس، فرنسا')">
+                    <img src="images/dest_paris.png" alt="باريس" />
+                    <div class="masonry-item-overlay"><span>📍 باريس – برج إيفل</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="gulf"
+                    onclick="openLightbox('images/dest_dubai.png','دبي بالليل – الإمارات')">
+                    <img src="images/dest_dubai.png" alt="دبي" />
+                    <div class="masonry-item-overlay"><span>📍 دبي – برج خليفة</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="europe"
+                    onclick="openLightbox('images/dest_istanbul.png','إسطنبول – تركيا')">
+                    <img src="images/dest_istanbul.png" alt="إسطنبول" />
+                    <div class="masonry-item-overlay"><span>📍 إسطنبول – البوسفور</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="asia"
+                    onclick="openLightbox('images/dest_maldives.png','المالديف – جزيرة الفردوس')">
+                    <img src="images/dest_maldives.png" alt="المالديف" />
+                    <div class="masonry-item-overlay"><span>📍 المالديف – فيلا فوق الماء</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="europe"
+                    onclick="openLightbox('images/dest_rome.png','روما – إيطاليا')">
+                    <img src="images/dest_rome.png" alt="روما" />
+                    <div class="masonry-item-overlay"><span>📍 روما – الكولوسيوم</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="europe"
+                    onclick="openLightbox('images/dest_barcelona.png','برشلونة – إسبانيا')">
+                    <img src="images/dest_barcelona.png" alt="برشلونة" />
+                    <div class="masonry-item-overlay"><span>📍 برشلونة – ساغرادا فاميليا</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="africa"
+                    onclick="openLightbox('images/hero_bg.png','تونس الجميلة')">
+                    <img src="images/hero_bg.png" alt="تونس" />
+                    <div class="masonry-item-overlay"><span>📍 سيدي بوسعيد – تونس</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="africa"
+                    onclick="openLightbox('images/about_abstract.png','أجواء تونسية')">
+                    <img src="images/about_abstract.png" alt="تونس عصرية" />
+                    <div class="masonry-item-overlay"><span>📍 قرطاج – تونس</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="gulf"
+                    onclick="openLightbox('images/packages_abstract.png','الخليج الساحر')">
+                    <img src="images/packages_abstract.png" alt="الخليج" />
+                    <div class="masonry-item-overlay"><span>📍 أبوظبي – الإمارات</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="europe"
+                    onclick="openLightbox('images/dest_paris.png','باريس الليلية')">
+                    <img src="images/dest_paris.png" alt="باريس ليلاً" style="filter:hue-rotate(30deg);" />
+                    <div class="masonry-item-overlay"><span>📍 باريس – الشانزيليزيه</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="asia"
+                    onclick="openLightbox('images/dest_maldives.png','شعاب مرجانية')">
+                    <img src="images/dest_maldives.png" alt="غوص" style="filter:saturate(1.5);" />
+                    <div class="masonry-item-overlay"><span>📍 المالديف – الشعاب المرجانية</span></div>
+                </div>
+
+                <div class="masonry-item" data-gcat="europe"
+                    onclick="openLightbox('images/dest_istanbul.png','إسطنبول الليلية')">
+                    <img src="images/dest_istanbul.png" alt="إسطنبول ليلاً"
+                        style="filter:brightness(0.7) contrast(1.2);" />
+                    <div class="masonry-item-overlay"><span>📍 إسطنبول – الجسر المعلق</span></div>
+                </div>
+
+            </div>
+
+            <!-- Lightbox -->
+            <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+                <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+                <img id="lightboxImg" src="" alt="" />
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section style="background:var(--dark3);padding:60px 0;">
+        <div class="container">
+            <div class="grid-4 reveal" style="text-align:center;gap:0;">
+                <div style="padding:30px;border-left:1px solid rgba(11,124,110,0.2);">
+                    <div style="font-size:2.5rem;font-weight:900;color:var(--gold);" data-count="2500">0</div>
+                    <div style="color:var(--text-muted);">صورة في أرشيفنا</div>
+                </div>
+                <div style="padding:30px;border-left:1px solid rgba(11,124,110,0.2);">
+                    <div style="font-size:2.5rem;font-weight:900;color:var(--gold);" data-count="85">0</div>
+                    <div style="color:var(--text-muted);">وجهة مصوّرة</div>
+                </div>
+                <div style="padding:30px;border-left:1px solid rgba(11,124,110,0.2);">
+                    <div style="font-size:2.5rem;font-weight:900;color:var(--gold);" data-count="500">0</div>
+                    <div style="color:var(--text-muted);">مغتربة سعيدة شاركت صورها</div>
+                </div>
+                <div style="padding:30px;">
+                    <div style="font-size:2.5rem;font-weight:900;color:var(--gold);" data-count="15">0</div>
+                    <div style="color:var(--text-muted);">سنة من اللحظات الجميلة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" style="background:var(--dark);">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="reveal">شارك <span class="text-gold">صورتك معنا!</span></h2>
+                <p class="reveal">إذا سافرت معنا، أرسل صورك على انستغرام بهاشتاق #الجنة_للأسفار وستظهر في معرضنا!</p>
+                <div class="cta-actions reveal">
+                    <a href="contact.html" class="btn btn-gold btn-lg"><i class="fab fa-instagram"></i> شارك صورتك</a>
+                    <a href="packages.html" class="btn btn-outline btn-lg"><i class="fas fa-suitcase"></i> احجز
+                        رحلتك</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <img src="images/logo.png" alt="شعار وكالة الجنة"
+                                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+                            <div>
+                                <div class="name">وكالة الجنة للأسفار</div>
+                                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+                            </div>
+                        </div>
+                        <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية
+                            من تونس إلى
+                            كل العالم بمعايير احترافية عالية.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+                            <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+                            <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>وجهاتنا</h4>
+                        <ul>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>تواصل معنا</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 71 000 000 <br />+216 98 000 000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aljanna-voyages.tn</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الإلغاء</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+    <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="js/main.js"></script>
+    <script>
+        const hbg = document.getElementById('hamburger'); const mNav = document.querySelector('.mobile-nav');
+        if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+
+        function openLightbox(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+        function filterGallery(cat, btn) {
+            document.querySelectorAll('[data-gcat]').forEach(el => {
+                const match = cat === 'all' || el.dataset.gcat === cat;
+                el.style.opacity = match ? '1' : '0.2';
+                el.style.pointerEvents = match ? 'auto' : 'none';
+            });
+            document.querySelectorAll('.masonry-grid ~ * button, .masonry-grid + * button').forEach(b => b.className = 'btn btn-outline');
+            document.querySelectorAll('[onclick*="filterGallery"]').forEach(b => b.style.cssText = '');
+            // Just re-apply base style
+        }
+    </script>
+</body>
+
+</html>

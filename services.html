@@ -1,0 +1,462 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خدماتنا – وكالة الجنة للأسفار</title>
+    <meta name="description" content="خدمات متكاملة من وكالة الجنة للأسفار: حجوزات الطيران، الفنادق، التأشيرات، التأمين، النقل والجولات السياحية." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .service-detail-card {
+            background: var(--surface);
+            border: 1px solid rgba(11, 124, 110, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+    display: flex;
+    gap: 36px;
+    transition: var(--transition);
+    align-items: flex-start;
+    }
+
+    .service-detail-card:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-gold);
+    }
+
+    .service-detail-icon {
+    flex: 0 0 80px;
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: var(--shadow-glow);
+    }
+
+    .service-detail-body h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+    }
+
+    .service-detail-body p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    }
+
+    .service-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    }
+
+    .sf {
+    background: rgba(11, 124, 110, 0.1);
+    border: 1px solid rgba(11, 124, 110, 0.25);
+    color: var(--primary-light);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    }
+
+    .process-step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid rgba(11, 124, 110, 0.15);
+    border-radius: 16px;
+    transition: var(--transition);
+    }
+
+    .process-step:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+    }
+
+    .step-num {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background: var(--gradient-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--dark);
+    }
+
+    .process-step h4 {
+    color: var(--white);
+    font-weight: 800;
+    margin-bottom: 8px;
+    }
+
+    .process-step p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    }
+
+    @media(max-width:700px) {
+    .service-detail-card {
+    flex-direction: column;
+    }
+    }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+        <div class="preloader-text">وكالة الجنة للأسفار</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+                <div class="logo-text"><span class="name">وكالة الجنة للأسفار</span><span class="tagline">AGENCE
+                        AL-JANNA VOYAGES • TUNIS</span></div>
+            </a>
+            <div class="nav-links"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+                    href="destinations.html">الوجهات</a><a href="packages.html">العروض</a><a href="contact.html">اتصل
+                    بنا</a></div>
+            <div class="nav-cta">
+                <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div><a href="contact.html"
+                    class="btn btn-gold">احجز الآن</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">🏢 من نحن</a>
+        <a href="destinations.html">🗺️ الوجهات</a>
+        <a href="packages.html">📦 العروض</a>
+        <a href="contact.html">📞 اتصل بنا</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('images/about_abstract.png');"></div>
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>خدماتنا <span>المتكاملة</span></h1>
+                <p style="color:var(--text-muted);font-size:1.1rem;margin-bottom:16px;">كل ما تحتاجه لرحلة مثالية في
+                    مكان واحد</p>
+                <div class="breadcrumb"><a href="index.html">الرئيسية</a><span class="sep"><i
+                            class="fas fa-chevron-left"></i></span><span>خدماتنا</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+        <div class="abs-decor abs-decor-1"></div>
+        <div class="abs-decor abs-decor-2"></div>
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-star"></i> ما نقدمه</div>
+                <h2 class="section-title">خدمات <span>عالمية</span> بلمسة تونسية</h2>
+                <div class="divider"></div>
+                <p class="section-desc">نقدم خدمات سياحية متكاملة تشمل كل مراحل رحلتك: من التخطيط إلى العودة</p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:24px;">
+
+                <div class="service-detail-card reveal">
+                    <div class="service-detail-icon">✈️</div>
+                    <div class="service-detail-body">
+                        <h3>حجوزات الطيران الدولية</h3>
+                        <p>كعضو في IATA لدينا وصول مباشر لأكثر من ٢٠٠ شركة طيران عالمية. نضمن لك أفضل الأسعار والمقاعد
+                            المناسبة، سواء في الدرجة الاقتصادية أو الأولى أو رجال الأعمال. نتعامل مع: تونس الإيرباص،
+                            التركية، الإمارات، قطر، فلاي ناس، وغيرها.</p>
+                        <div class="service-features">
+                            <span class="sf">حجز فوري</span><span class="sf">أفضل الأسعار</span><span class="sf">تعديل
+                                الحجز</span>
+                            <span class="sf">مقاعد مميزة</span><span class="sf">تذاكر مفتوحة</span><span class="sf">+٢٠٠
+                                خط جوي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-detail-card reveal">
+                    <div class="service-detail-icon">🏨</div>
+                    <div class="service-detail-body">
+                        <h3>حجوزات الفنادق والمنتجعات</h3>
+                        <p>اختر من بين آلاف الفنادق العالمية بتصنيفات من ٣ إلى ٧ نجوم. لدينا عقود مباشرة مع أكبر سلاسل
+                            الفنادق العالمية: ماريوت، هيلتون، شيراتون، ريتز كارلتون، وإيبيس. نضمن أسعاراً تنافسية
+                            وخصومات حصرية لعملاء الوكالة.</p>
+                        <div class="service-features">
+                            <span class="sf">٣ إلى ٧ نجوم</span><span class="sf">خصومات حصرية</span><span
+                                class="sf">إطلالات مميزة</span>
+                            <span class="sf">قرب المعالم</span><span class="sf">تأكيد فوري</span><span class="sf">إلغاء
+                                مرن</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-detail-card reveal">
+                    <div class="service-detail-icon">🛂</div>
+                    <div class="service-detail-body">
+                        <h3>التأشيرات والإجراءات الرسمية</h3>
+                        <p>نتولى كامل عملية استخراج التأشيرة بدقة واحترافية تامة. يضم فريقنا خبراء معتمدين في تأشيرات
+                            الفضاء الشنغن، تركيا، الإمارات، المملكة العربية السعودية، المملكة المتحدة، الولايات المتحدة
+                            وأكثر من ٥٠ دولة. نسبة نجاح ملفاتنا تتجاوز ٩٩٪.</p>
+                        <div class="service-features">
+                            <span class="sf">شنغن أوروبي</span><span class="sf">الإمارات والخليج</span><span
+                                class="sf">تأشيرة أمريكية</span>
+                            <span class="sf">بريطانيا</span><span class="sf">تتبع الملف</span><span class="sf">ضمان
+                                النتائج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-detail-card reveal">
+                    <div class="service-detail-icon">🛡️</div>
+                    <div class="service-detail-body">
+                        <h3>التأمين السياحي الشامل</h3>
+                        <p>لا تسافر دون حماية. نوفر تغطية تأمينية شاملة تحميك من إلغاء الرحلة، الطوارئ الطبية خارج
+                            البلاد، ضياع الأمتعة، تأخر الطيران، والحوادث. تأمين يغطيك أنت وعائلتك طوال فترة السفر.</p>
+                        <div class="service-features">
+                            <span class="sf">طوارئ طبية</span><span class="sf">فقدان الأمتعة</span><span
+                                class="sf">إلغاء الرحلة</span>
+                            <span class="sf">تأخر الطيران</span><span class="sf">تغطية واسعة</span><span class="sf">دعم
+                                ٢٤/٧</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-detail-card reveal">
+                    <div class="service-detail-icon">🚌</div>
+                    <div class="service-detail-body">
+                        <h3>النقل والجولات السياحية</h3>
+                        <p>نقل مريح من وإلى المطارات ومحطات القطار بسيارات حديثة ومكيفة. كما نوفر جولات سياحية موجّهة مع
+                            مرشدين سياحيين يتحدثون العربية والفرنسية. اختر من بين جولات جماعية أو خاصة حسب تفضيلك.</p>
+                        <div class="service-features">
+                            <span class="sf">نقل مطاري</span><span class="sf">مرشد عربي</span><span class="sf">جولات
+                                خاصة</span>
+                            <span class="sf">جولات جماعية</span><span class="sf">سيارات مريحة</span><span class="sf">على
+                                مدار اليوم</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-detail-card reveal">
+                    <div class="service-detail-icon">🕌</div>
+                    <div class="service-detail-body">
+                        <h3>رحلات العمرة والحج</h3>
+                        <p>متخصصون في تنظيم رحلات العمرة على مدار السنة ورحلات الحج عبر حصصنا المعتمدة. نضمن تجربة روحية
+                            لا تُنسى بكل التفاصيل مُهيّأة: المبيت، الوجبات، النقل الداخلي بالمملكة، والتوجيه الديني
+                            المتخصص.</p>
+                        <div class="service-features">
+                            <span class="sf">عمرة طول السنة</span><span class="sf">حج مع حصص</span><span
+                                class="sf">فنادق قرب الحرم</span>
+                            <span class="sf">مرشد ديني</span><span class="sf">باقات متنوعة</span><span class="sf">دعم
+                                متواصل</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work Process -->
+    <section class="section-pad" style="background:var(--dark3);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-cogs"></i> كيف نعمل</div>
+                <h2 class="section-title">٤ خطوات إلى <span>رحلة أحلامك</span></h2>
+                <div class="divider"></div>
+            </div>
+            <div class="grid-4 reveal">
+                <div class="process-step">
+                    <div class="step-num">١</div>
+                    <div>
+                        <h4>تواصل معنا</h4>
+                        <p>اتصل بنا أو تفضل بزيارة مكتبنا أو راسلنا عبر واتساب لمناقشة رحلتك المقبلة.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">٢</div>
+                    <div>
+                        <h4>التخطيط والتصميم</h4>
+                        <p>يصمم فريقنا برنامجك المثالي حسب ميزانيتك واهتماماتك وتاريخ سفرك.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">٣</div>
+                    <div>
+                        <h4>التأكيد والدفع</h4>
+                        <p>تأكد من الخطة ووقّع العقد وأتم الدفع. نتولى بعدها كل الإجراءات.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">٤</div>
+                    <div>
+                        <h4>سافر واستمتع!</h4>
+                        <p>استقبل تذاكرك وكل وثائق السفر وانطلق. فريقنا متاح طوال رحلتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="section-pad" style="background:var(--dark2);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-handshake"></i> شركاؤنا</div>
+                <h2 class="section-title">نتعاون مع <span>الأفضل</span> عالمياً</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="grid-4 reveal">
+                <div style="background:var(--surface);border:1px solid rgba(11,124,110,0.15);border-radius:16px;padding:28px;text-align:center;transition:var(--transition);"
+                    onmouseover="this.style.borderColor='rgba(201,168,76,0.3)'"
+                    onmouseout="this.style.borderColor='rgba(11,124,110,0.15)'">
+                    <div style="font-size:2.5rem;margin-bottom:12px;">✈️</div>
+                    <h4 style="color:var(--white);margin-bottom:8px;">Tunisair</h4>
+                    <p style="color:var(--text-muted);font-size:0.85rem;">وكيل معتمد للخطوط الجوية التونسية</p>
+                </div>
+                <div style="background:var(--surface);border:1px solid rgba(11,124,110,0.15);border-radius:16px;padding:28px;text-align:center;transition:var(--transition);"
+                    onmouseover="this.style.borderColor='rgba(201,168,76,0.3)'"
+                    onmouseout="this.style.borderColor='rgba(11,124,110,0.15)'">
+                    <div style="font-size:2.5rem;margin-bottom:12px;">🇹🇷</div>
+                    <h4 style="color:var(--white);margin-bottom:8px;">Turkish Airlines</h4>
+                    <p style="color:var(--text-muted);font-size:0.85rem;">شريك مرخص لأفضل خطوط أوروبا</p>
+                </div>
+                <div style="background:var(--surface);border:1px solid rgba(11,124,110,0.15);border-radius:16px;padding:28px;text-align:center;transition:var(--transition);"
+                    onmouseover="this.style.borderColor='rgba(201,168,76,0.3)'"
+                    onmouseout="this.style.borderColor='rgba(11,124,110,0.15)'">
+                    <div style="font-size:2.5rem;margin-bottom:12px;">🇦🇪</div>
+                    <h4 style="color:var(--white);margin-bottom:8px;">Emirates Airlines</h4>
+                    <p style="color:var(--text-muted);font-size:0.85rem;">وكالة معتمدة للطيارات الإماراتية الفاخرة</p>
+                </div>
+                <div style="background:var(--surface);border:1px solid rgba(11,124,110,0.15);border-radius:16px;padding:28px;text-align:center;transition:var(--transition);"
+                    onmouseover="this.style.borderColor='rgba(201,168,76,0.3)'"
+                    onmouseout="this.style.borderColor='rgba(11,124,110,0.15)'">
+                    <div style="font-size:2.5rem;margin-bottom:12px;">🏨</div>
+                    <h4 style="color:var(--white);margin-bottom:8px;">Marriott Hotels</h4>
+                    <p style="color:var(--text-muted);font-size:0.85rem;">شريك رسمي لأكبر سلسلة فنادق عالمية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" style="background:var(--dark);">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="reveal">هل تحتاج خدمة <span class="text-gold">معينة؟</span></h2>
+                <p class="reveal">تواصل معنا وسنجد لك الحل المثالي لأي احتياج سفر تملكه.</p>
+                <div class="cta-actions reveal">
+                    <a href="contact.html" class="btn btn-gold btn-lg"><i class="fas fa-envelope"></i> تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <img src="images/logo.png" alt="شعار وكالة الجنة"
+                                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+                            <div>
+                                <div class="name">وكالة الجنة للأسفار</div>
+                                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+                            </div>
+                        </div>
+                        <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية
+                            من تونس إلى
+                            كل العالم بمعايير احترافية عالية.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+                            <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+                            <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>وجهاتنا</h4>
+                        <ul>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>تواصل معنا</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 71 000 000 <br />+216 98 000 000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aljanna-voyages.tn</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الإلغاء</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+    <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="js/main.js"></script>
+    <script>const hbg = document.getElementById('hamburger'); const mNav = document.querySelector('.mobile-nav'); if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });</script>
+</body>
+
+</html>

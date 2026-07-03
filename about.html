@@ -1,0 +1,640 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>من نحن – وكالة الجنة للأسفار</title>
+    <meta name="description"
+        content="تعرف على قصة وكالة الجنة للأسفار، فريقنا المحترف وقيمنا في تقديم أفضل تجارب السفر من تونس." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--gold));
+            border-radius: 2px;
+            transform: translateX(50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 48px;
+            margin-bottom: 60px;
+            align-items: flex-start;
+        }
+
+        .timeline-item.right {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-item .tl-content {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid rgba(11, 124, 110, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-item .tl-content:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .timeline-item .tl-year {
+            flex: 0 0 auto;
+            width: 80px;
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .timeline-item .tl-year .year {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--dark);
+        }
+
+        .tl-content h3 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .tl-content p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.8;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, var(--surface), var(--surface2));
+            border: 1px solid rgba(11, 124, 110, 0.2);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 168, 76, 0.3);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .value-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .cert-badge {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--surface);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            border-radius: 14px;
+            padding: 20px 24px;
+            transition: var(--transition);
+        }
+
+        .cert-badge:hover {
+            border-color: rgba(201, 168, 76, 0.5);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: rgba(201, 168, 76, 0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cert-info h4 {
+            color: var(--white);
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .cert-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media(max-width:700px) {
+            .timeline::before {
+                right: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item.right {
+                flex-direction: column;
+                padding-right: 60px;
+            }
+
+            .timeline-item .tl-year {
+                position: absolute;
+                right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+        <div class="preloader-text">وكالة الجنة للأسفار</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+                <div class="logo-text">
+                    <span class="name">وكالة الجنة للأسفار</span>
+                    <span class="tagline">AGENCE AL-JANNA VOYAGES • TUNIS</span>
+                </div>
+            </a>
+            <div class="nav-links"><a href="index.html">الرئيسية</a><a href="about.html" class="active">من نحن</a><a
+                    href="destinations.html">الوجهات</a><a href="packages.html">العروض</a><a href="contact.html">اتصل
+                    بنا</a></div>
+            <div class="nav-cta">
+                <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div>
+                <a href="contact.html" class="btn btn-gold">احجز الآن</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">🏢 من نحن</a>
+        <a href="destinations.html">🗺️ الوجهات</a>
+        <a href="packages.html">📦 العروض</a>
+        <a href="contact.html">📞 اتصل بنا</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('images/about_abstract.png');"></div>
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>من <span>نحن</span></h1>
+                <p
+                    style="color:var(--text-muted);font-size:1.1rem;margin-bottom:16px;max-width:600px;margin-left:auto;margin-right:auto;">
+                    قصة من التميز والشغف بالسفر منذ عام ٢٠١٠</p>
+                <div class="breadcrumb">
+                    <a href="index.html">الرئيسية</a>
+                    <span class="sep"><i class="fas fa-chevron-left"></i></span>
+                    <span>من نحن</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Story -->
+    <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+        <div class="abs-decor abs-decor-1"></div>
+        <div class="abs-decor abs-decor-2"></div>
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="grid-2" style="align-items:center;gap:60px;">
+                <div class="reveal-left">
+                    <div style="position:relative;border-radius:20px;overflow:hidden;">
+                        <img src="images/about_abstract.png" alt="عن الوكالة"
+                            style="width:100%;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,0.5);" />
+                        <div
+                            style="position:absolute;bottom:24px;right:24px;background:var(--gradient-gold);color:var(--dark);border-radius:14px;padding:18px 22px;text-align:center;">
+                            <div style="font-size:2rem;font-weight:900;">+١٥</div>
+                            <div style="font-size:0.8rem;font-weight:700;">سنة من الخبرة</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="section-tag" style="margin-bottom:16px;"><i class="fas fa-info-circle"></i> قصتنا</div>
+                    <h2 class="section-title" style="text-align:right;">رحلة من الحلم <span>إلى الواقع</span></h2>
+                    <div class="divider" style="margin:16px 0;"></div>
+                    <p style="color:var(--text-muted);font-size:1rem;line-height:1.9;margin-bottom:20px;">
+                        وكالة الجنة للأسفار انطلقت عام ٢٠١٠ من قلب تونس العاصمة بفكرة بسيطة لكنها طموحة: أن يتمتع كل
+                        تونسي بتجربة سفر استثنائية وميسّرة في نفس الوقت.
+                    </p>
+                    <p style="color:var(--text-muted);font-size:1rem;line-height:1.9;margin-bottom:20px;">
+                        بدأنا بفريق من خمسة متحمسين يحملون خبرة السفر وحب التنظيم، ولليوم نضم أكثر من ٣٠ موظفاً متخصصاً
+                        من مستشاري سفر، ومنسقي رحلات، وخبراء في تأشيرات وتأمين السفر.
+                    </p>
+                    <p style="color:var(--text-muted);font-size:1rem;line-height:1.9;margin-bottom:32px;">
+                        حلّقنا بأكثر من ١٥,٠٠٠ مسافر تونسي إلى أجمل وجهات العالم، وحافظنا طوال هذه المسيرة على سمعتنا
+                        المبنية على الأمانة والشفافية والاحترافية.
+                    </p>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;">
+                        <div
+                            style="background:rgba(11,124,110,0.1);border:1px solid rgba(11,124,110,0.3);border-radius:12px;padding:20px;text-align:center;">
+                            <div style="font-size:2rem;font-weight:900;color:var(--gold);" data-count="15000">0</div>
+                            <div style="font-size:0.85rem;color:var(--text-muted);">عميل سعيد</div>
+                        </div>
+                        <div
+                            style="background:rgba(11,124,110,0.1);border:1px solid rgba(11,124,110,0.3);border-radius:12px;padding:20px;text-align:center;">
+                            <div style="font-size:2rem;font-weight:900;color:var(--gold);" data-count="85">0</div>
+                            <div style="font-size:0.85rem;color:var(--text-muted);">وجهة سياحية</div>
+                        </div>
+                        <div
+                            style="background:rgba(11,124,110,0.1);border:1px solid rgba(11,124,110,0.3);border-radius:12px;padding:20px;text-align:center;">
+                            <div style="font-size:2rem;font-weight:900;color:var(--gold);" data-count="30">0</div>
+                            <div style="font-size:0.85rem;color:var(--text-muted);">موظف متخصص</div>
+                        </div>
+                        <div
+                            style="background:rgba(11,124,110,0.1);border:1px solid rgba(11,124,110,0.3);border-radius:12px;padding:20px;text-align:center;">
+                            <div style="font-size:2rem;font-weight:900;color:var(--gold);" data-count="98">0</div>
+                            <div style="font-size:0.85rem;color:var(--text-muted);">% رضا العملاء</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission / Vision / Values -->
+    <section class="section-pad" style="background:var(--dark3);position:relative;overflow:hidden;">
+        <div class="abs-decor"
+            style="width:400px;height:400px;background:rgba(201,168,76,0.07);top:50%;left:50%;transform:translate(-50%,-50%);">
+        </div>
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-bullseye"></i> رؤيتنا وقيمنا</div>
+                <h2 class="section-title">رسالتنا <span>وقيمنا</span></h2>
+                <div class="divider"></div>
+            </div>
+            <div class="grid-3 reveal">
+                <div class="value-card">
+                    <span class="icon">🎯</span>
+                    <h3>رسالتنا</h3>
+                    <p>تقديم خدمات سياحية متميزة تجمع بين الجودة والأسعار العادلة، لتحويل حلم السفر إلى واقع ملموس لكل
+                        تونسي مهما كانت ميزانيته.</p>
+                </div>
+                <div class="value-card">
+                    <span class="icon">🔭</span>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون الوكالة السياحية الأولى في تونس والأفضل في شمال أفريقيا، ومرجعًا موثوقًا لكل مسافر يبحث
+                        عن تجربة سفر لا تُنسى.</p>
+                </div>
+                <div class="value-card">
+                    <span class="icon">💎</span>
+                    <h3>قيمنا</h3>
+                    <p>الأمانة في التعامل، الشفافية في التسعير، الاحترافية في التنظيم، والاهتمام الشخصي بكل عميل كأننا
+                        نسافر مع صديق عزيز.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section-pad" style="background:var(--dark2);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-history"></i> مسيرتنا</div>
+                <h2 class="section-title">محطات <span>تاريخية</span> في مسيرتنا</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="timeline reveal">
+                <div class="timeline-item">
+                    <div class="tl-content">
+                        <h3>🚀 تأسيس وكالة الجنة للأسفار</h3>
+                        <p>انطلقت الوكالة بفريق من خمسة متحمسين وقاعدة عملاء صغيرة من تونس العاصمة. كانت البداية متواضعة
+                            لكن الحلم كان كبيرًا.</p>
+                    </div>
+                    <div class="tl-year">
+                        <div class="year">٢٠١٠</div>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="tl-content">
+                        <h3>🌍 التوسع لأكثر من ٢٠ وجهة</h3>
+                        <p>توسعت باقاتنا لتشمل أوروبا وتركيا والخليج. حصلنا على اعتماد من وزارة السياحة التونسية وبدأ
+                            اسمنا ينتشر بين المسافرين.</p>
+                    </div>
+                    <div class="tl-year">
+                        <div class="year">٢٠١٣</div>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="tl-content">
+                        <h3>🏆 جائزة أفضل وكالة سياحة صاعدة</h3>
+                        <p>حصلنا على جائزة أفضل وكالة سياحية صاعدة في تونس من اتحاد وكالات الأسفار التونسية، وتجاوز عدد
+                            عملائنا ١٠٠٠ عميل سنوياً.</p>
+                    </div>
+                    <div class="tl-year">
+                        <div class="year">٢٠١٦</div>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="tl-content">
+                        <h3>💻 إطلاق المنصة الرقمية</h3>
+                        <p>أطلقنا موقعنا الإلكتروني الجديد وخدمة الحجز عبر الإنترنت، مما أتاح لنا خدمة عملائنا في كل
+                            مكان من تونس على مدار الساعة.</p>
+                    </div>
+                    <div class="tl-year">
+                        <div class="year">٢٠١٩</div>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="tl-content">
+                        <h3>💪 الصمود وإعادة الانطلاق</h3>
+                        <p>تحديات جائحة كوفيد لم تكسرنا — نظّمنا حملات دعم لعملائنا وأعدنا الانطلاق بقوة أكبر وبمنتجات
+                            سياحية آمنة ومبتكرة.</p>
+                    </div>
+                    <div class="tl-year">
+                        <div class="year">٢٠٢١</div>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="tl-content">
+                        <h3>⭐ اليوم – الريادة والتميز</h3>
+                        <p>نعمل اليوم بفريق من ٣٠ متخصصاً، لدينا أكثر من ١٥,٠٠٠ عميل وفي في ٨٥ وجهة حول العالم، ونعمل
+                            باستمرار لتحسين خدماتنا.</p>
+                    </div>
+                    <div class="tl-year">
+                        <div class="year">٢٠٢٦</div>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section-pad" style="background:var(--dark3);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-users"></i> فريقنا</div>
+                <h2 class="section-title">خبراء <span>السفر</span> معك</h2>
+                <div class="divider"></div>
+                <p class="section-desc">فريق من المتخصصين المتحمسين لتحويل رحلتك إلى تجربة لا تُنسى</p>
+            </div>
+            <div class="grid-4 reveal">
+                <div class="team-card">
+                    <div class="team-card-avatar">👨‍💼</div>
+                    <div class="team-card-body">
+                        <h3>أحمد بن علي</h3>
+                        <span class="role">المدير العام</span>
+                        <p>أكثر من ٢٠ سنة في قطاع السياحة. مؤسس الوكالة وصاحب الرؤية التي قادتنا إلى النجاح.</p>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-avatar">👩‍💼</div>
+                    <div class="team-card-body">
+                        <h3>سلمى الشابي</h3>
+                        <span class="role">مديرة العمليات</span>
+                        <p>خبيرة في تنسيق الرحلات والتعامل مع شركاء الخارج. تضمن أن كل رحلة تسير بسلاسة مثالية.</p>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-avatar">👨‍💻</div>
+                    <div class="team-card-body">
+                        <h3>كريم المنصوري</h3>
+                        <span class="role">مستشار سفر أول</span>
+                        <p>متخصص في وجهات أوروبا وتركيا. يتحدث العربية والفرنسية والإنجليزية بطلاقة.</p>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-avatar">👩‍✈️</div>
+                    <div class="team-card-body">
+                        <h3>رنا الغريبي</h3>
+                        <span class="role">خبيرة التأشيرات</span>
+                        <p>متخصصة في إجراءات التأشيرات لأكثر من ٥٠ دولة. نسبة القبول في ملفاتها تتجاوز ٩٩%.</p>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates & Partners -->
+    <section class="section-pad" style="background:var(--dark2);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-award"></i> شهاداتنا وشراكاتنا</div>
+                <h2 class="section-title">اعتماداتنا <span>الرسمية</span></h2>
+                <div class="divider"></div>
+            </div>
+            <div class="grid-3 reveal">
+                <div class="cert-badge">
+                    <div class="cert-icon">🏛️</div>
+                    <div class="cert-info">
+                        <h4>اعتماد وزارة السياحة</h4>
+                        <p>وكالة مرخصة ومعتمدة رسميًا من وزارة السياحة والصناعات التقليدية التونسية</p>
+                    </div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🌐</div>
+                    <div class="cert-info">
+                        <h4>عضو IATA</h4>
+                        <p>عضو في الاتحاد الدولي للنقل الجوي مع صلاحية الحجز المباشر لدى أكثر من ٢٠٠ شركة طيران</p>
+                    </div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🤝</div>
+                    <div class="cert-info">
+                        <h4>عضو UNAT</h4>
+                        <p>عضو فعّال في اتحاد وكالات الأسفار التونسية ومشارك في صياغة معايير المهنة</p>
+                    </div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">⭐</div>
+                    <div class="cert-info">
+                        <h4>شريك تونس الإيرباص</h4>
+                        <p>وكيل معتمد لشركة تونس الإيرباص للطيران مع أفضل الأسعار وأولوية الحجز</p>
+                    </div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🏆</div>
+                    <div class="cert-info">
+                        <h4>جائزة التميز السياحي</h4>
+                        <p>حاصلون على جائزة أفضل وكالة أسفار في تونس لعامَي ٢٠٢٢ و٢٠٢٤</p>
+                    </div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🔒</div>
+                    <div class="cert-info">
+                        <h4>ISO 9001 جودة معتمدة</h4>
+                        <p>حاصلون على شهادة الجودة الدولية ISO 9001 في تقديم الخدمات السياحية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section"
+        style="background: linear-gradient(135deg, var(--dark3) 0%, var(--primary-dark) 100%);">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="reveal">انضم إلى عائلة <span class="text-gold">وكالة الجنة</span></h2>
+                <p class="reveal">أكثر من ١٥,٠٠٠ عميل وثقوا بنا. حان دورك لتكتشف لماذا نحن الخيار الأول لكل مسافر تونسي.
+                </p>
+                <div class="cta-actions reveal">
+                    <a href="contact.html" class="btn btn-gold btn-lg"><i class="fas fa-phone-alt"></i> تواصل معنا
+                        الآن</a>
+                    <a href="packages.html" class="btn btn-outline btn-lg"><i class="fas fa-suitcase"></i> اكتشف
+                        الباقات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <img src="images/logo.png" alt="شعار وكالة الجنة"
+                                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+                            <div>
+                                <div class="name">وكالة الجنة للأسفار</div>
+                                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+                            </div>
+                        </div>
+                        <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية
+                            من تونس إلى
+                            كل العالم بمعايير احترافية عالية.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+                            <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+                            <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>وجهاتنا</h4>
+                        <ul>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>تواصل معنا</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 71 000 000 <br />+216 98 000 000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aljanna-voyages.tn</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الإلغاء</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+    <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="js/main.js"></script>
+    <script>
+        const hbg = document.getElementById('hamburger'); const mNav = document.querySelector('.mobile-nav');
+        if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+    </script>
+</body>
+
+</html>

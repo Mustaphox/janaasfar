@@ -1,0 +1,593 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اتصل بنا – وكالة الجنة للأسفار</title>
+    <meta name="description" content="تواصل مع وكالة الجنة للأسفار في تونس. احجز رحلتك أو استفسر عن الباقات والخدمات. نحن هنا لمساعدتك!" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .contact-info-card {
+            background: var(--surface);
+            border: 1px solid rgba(11, 124, 110, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: var(--transition);
+    margin-bottom: 16px;
+    }
+
+    .contact-info-card:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+    transform: translateX(-4px);
+    box-shadow: var(--shadow-gold);
+    }
+
+    .contact-info-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background: var(--gradient-primary);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: var(--shadow-glow);
+    }
+
+    .contact-info-text h4 {
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 6px;
+    }
+
+    .contact-info-text p,
+    .contact-info-text a {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    transition: var(--transition);
+    }
+
+    .contact-info-text a:hover {
+    color: var(--gold);
+    }
+
+    .map-placeholder {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--dark3) 100%);
+    border: 1px solid rgba(11, 124, 110, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 24px;
+    }
+
+    .map-placeholder iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: invert(90%) hue-rotate(180deg) brightness(0.7) contrast(1.2);
+    }
+
+    .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+    align-items: start;
+    }
+
+    .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    }
+
+    .hours-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    }
+
+    .hours-table td:last-child {
+    color: var(--primary-light);
+    font-weight: 700;
+    text-align: left;
+    }
+
+    .hours-table tr.today td {
+    color: var(--gold);
+    }
+
+    .whatsapp-direct {
+    background: linear-gradient(135deg, #128C7E, #25D366);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+    cursor: pointer;
+    transition: var(--transition);
+    }
+
+    .whatsapp-direct:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+    }
+
+    .whatsapp-direct .wa-icon {
+    font-size: 2.5rem;
+    }
+
+    .whatsapp-direct h4 {
+    color: white;
+    font-weight: 800;
+    margin-bottom: 4px;
+    }
+
+    .whatsapp-direct p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.88rem;
+    }
+
+    @media(max-width:900px) {
+    .contact-layout {
+    grid-template-columns: 1fr;
+    }
+    }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+        <div class="preloader-text">وكالة الجنة للأسفار</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+                <div class="logo-text"><span class="name">وكالة الجنة للأسفار</span><span class="tagline">AGENCE
+                        AL-JANNA VOYAGES • TUNIS</span></div>
+            </a>
+            <div class="nav-links"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+                    href="destinations.html">الوجهات</a><a href="packages.html">العروض</a><a href="contact.html"
+                    class="active">اتصل بنا</a></div>
+            <div class="nav-cta">
+                <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div><a href="contact.html"
+                    class="btn btn-gold">احجز الآن</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">🏢 من نحن</a>
+        <a href="destinations.html">🗺️ الوجهات</a>
+        <a href="packages.html">📦 العروض</a>
+        <a href="contact.html">📞 اتصل بنا</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('images/contact_abstract.png');"></div>
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>تواصل <span>معنا</span></h1>
+                <p style="color:var(--text-muted);font-size:1.1rem;margin-bottom:16px;">فريقنا جاهز لمساعدتك على مدار
+                    الساعة</p>
+                <div class="breadcrumb"><a href="index.html">الرئيسية</a><span class="sep"><i
+                            class="fas fa-chevron-left"></i></span><span>اتصل بنا</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Stats -->
+    <section style="background:var(--dark3);padding:40px 0;border-bottom:1px solid rgba(11,124,110,0.2);">
+        <div class="container">
+            <div class="grid-4" style="text-align:center;">
+                <div class="reveal delay-1">
+                    <div style="font-size:2rem;margin-bottom:8px;">📞</div>
+                    <div style="color:var(--gold);font-size:1.1rem;font-weight:800;">اتصال مباشر</div>
+                    <div style="color:var(--text-muted);font-size:0.88rem;">نرد خلال دقيقتين</div>
+                </div>
+                <div class="reveal delay-2">
+                    <div style="font-size:2rem;margin-bottom:8px;">💬</div>
+                    <div style="color:var(--gold);font-size:1.1rem;font-weight:800;">واتساب</div>
+                    <div style="color:var(--text-muted);font-size:0.88rem;">رد فوري على رسائلك</div>
+                </div>
+                <div class="reveal delay-3">
+                    <div style="font-size:2rem;margin-bottom:8px;">📧</div>
+                    <div style="color:var(--gold);font-size:1.1rem;font-weight:800;">البريد الإلكتروني</div>
+                    <div style="color:var(--text-muted);font-size:0.88rem;">رد خلال ٢٤ ساعة</div>
+                </div>
+                <div class="reveal delay-4">
+                    <div style="font-size:2rem;margin-bottom:8px;">🏢</div>
+                    <div style="color:var(--gold);font-size:1.1rem;font-weight:800;">زيارة مكتبنا</div>
+                    <div style="color:var(--text-muted);font-size:0.88rem;">مرحباً بك دائماً</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+        <div class="abs-decor abs-decor-1"></div>
+        <div class="abs-decor abs-decor-2"></div>
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="contact-layout">
+
+                <!-- Info Column -->
+                <div class="reveal-left">
+                    <div class="section-tag" style="margin-bottom:16px;"><i class="fas fa-info-circle"></i> معلومات
+                        التواصل</div>
+                    <h2 class="section-title" style="text-align:right;font-size:2rem;">نحن هنا <span>من أجلك</span></h2>
+                    <div class="divider" style="margin:16px 0;"></div>
+                    <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.9;margin-bottom:32px;">
+                        لا تتردد في التواصل معنا بأي طريقة تناسبك. فريقنا المتخصص يرحب بجميع استفساراتك حول الرحلات
+                        والباقات والتأشيرات.
+                    </p>
+
+                    <!-- WhatsApp Direct -->
+                    <a href="https://wa.me/21698000000" target="_blank" class="whatsapp-direct">
+                        <div class="wa-icon">💬</div>
+                        <div>
+                            <h4>تحدث معنا على واتساب</h4>
+                            <p>الأسرع والأسهل — ردود فورية من مستشاري السفر لدينا</p>
+                        </div>
+                        <i class="fas fa-arrow-left" style="color:rgba(255,255,255,0.8);margin-right:auto;"></i>
+                    </a>
+
+                    <!-- Contact Info Cards -->
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">📍</div>
+                        <div class="contact-info-text">
+                            <h4>عنواننا</h4>
+                            <p>شارع الحبيب بورقيبة، الطابق الثالث، برج الأعمال تونس<br />تونس العاصمة، ١٠٠١ تونس</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">📞</div>
+                        <div class="contact-info-text">
+                            <h4>أرقام الهاتف</h4>
+                            <a href="tel:+21671000000">+216 71 000 000</a> (مكتب رئيسي)<br />
+                            <a href="tel:+21698000000">+216 98 000 000</a> (واتساب وطوارئ)
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">📧</div>
+                        <div class="contact-info-text">
+                            <h4>البريد الإلكتروني</h4>
+                            <a href="mailto:info@aljanna-voyages.tn">info@aljanna-voyages.tn</a><br />
+                            <a href="mailto:reservations@aljanna-voyages.tn">reservations@aljanna-voyages.tn</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">🕐</div>
+                        <div class="contact-info-text">
+                            <h4>أوقات الدوام</h4>
+                            <table class="hours-table">
+                                <tr>
+                                    <td>الاثنين – الجمعة</td>
+                                    <td>٨:٠٠ ص – ٦:٠٠ م</td>
+                                </tr>
+                                <tr>
+                                    <td>السبت</td>
+                                    <td>٩:٠٠ ص – ١:٠٠ م</td>
+                                </tr>
+                                <tr>
+                                    <td>الأحد</td>
+                                    <td>مغلق (واتساب متاح)</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div
+                        style="background:var(--surface);border:1px solid rgba(11,124,110,0.2);border-radius:16px;padding:24px;margin-top:16px;">
+                        <h4 style="color:var(--white);font-weight:800;margin-bottom:16px;">تابعنا على السوشيال ميديا
+                        </h4>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <a href="#"
+                                style="display:flex;align-items:center;gap:8px;background:rgba(24,119,242,0.15);border:1px solid rgba(24,119,242,0.3);color:#60a5fa;padding:8px 16px;border-radius:50px;font-size:0.85rem;font-weight:700;transition:var(--transition);"
+                                onmouseover="this.style.background='rgba(24,119,242,0.3)'"
+                                onmouseout="this.style.background='rgba(24,119,242,0.15)'">
+                                <i class="fab fa-facebook-f"></i> فيسبوك
+                            </a>
+                            <a href="#"
+                                style="display:flex;align-items:center;gap:8px;background:rgba(228,64,95,0.15);border:1px solid rgba(228,64,95,0.3);color:#f472b6;padding:8px 16px;border-radius:50px;font-size:0.85rem;font-weight:700;transition:var(--transition);"
+                                onmouseover="this.style.background='rgba(228,64,95,0.3)'"
+                                onmouseout="this.style.background='rgba(228,64,95,0.15)'">
+                                <i class="fab fa-instagram"></i> انستغرام
+                            </a>
+                            <a href="#"
+                                style="display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.15);color:white;padding:8px 16px;border-radius:50px;font-size:0.85rem;font-weight:700;">
+                                <i class="fab fa-tiktok"></i> تيكتوك
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="map-placeholder">
+                        <iframe
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=10.1646%2C36.7945%2C10.2046%2C36.8245&layer=mapnik&marker=36.8095%2C10.1846"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="reveal-right">
+                    <div class="contact-form-wrap">
+                        <div class="section-tag" style="margin-bottom:16px;"><i class="fas fa-paper-plane"></i> أرسل لنا
+                            رسالة</div>
+                        <h3
+                            style="font-size:1.5rem;font-weight:900;color:var(--white);margin-bottom:8px;margin-top:16px;">
+                            احجز أو استفسر</h3>
+                        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:28px;">املأ النموذج وسيتواصل
+                            معك أحد مستشاري السفر خلال ساعتين كحد أقصى في أوقات العمل.</p>
+
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>الاسم الكامل *</label>
+                                    <input type="text" placeholder="محمد بن علي" required />
+                                </div>
+                                <div class="form-field">
+                                    <label>رقم الهاتف *</label>
+                                    <input type="tel" placeholder="+216 XX XXX XXX" required />
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" placeholder="example@email.com" />
+                                </div>
+                                <div class="form-field">
+                                    <label>المدينة</label>
+                                    <select>
+                                        <option value="">اختر مدينتك</option>
+                                        <option>تونس العاصمة</option>
+                                        <option>صفاقس</option>
+                                        <option>سوسة</option>
+                                        <option>قابس</option>
+                                        <option>بنزرت</option>
+                                        <option>القيروان</option>
+                                        <option>قفصة</option>
+                                        <option>نابل</option>
+                                        <option>المنستير</option>
+                                        <option>أخرى</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label>نوع الطلب *</label>
+                                <select required>
+                                    <option value="">اختر نوع الطلب</option>
+                                    <option>حجز رحلة سياحية</option>
+                                    <option>استفسار عن باقة</option>
+                                    <option>تأشيرة سفر</option>
+                                    <option>رحلة عمرة أو حج</option>
+                                    <option>حجز فندق</option>
+                                    <option>تأمين سفر</option>
+                                    <option>رحلة عائلية مخصصة</option>
+                                    <option>أخرى</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>الوجهة المرغوبة</label>
+                                    <select>
+                                        <option value="">اختر الوجهة</option>
+                                        <option>باريس – فرنسا</option>
+                                        <option>إسطنبول – تركيا</option>
+                                        <option>دبي – الإمارات</option>
+                                        <option>المالديف</option>
+                                        <option>روما – إيطاليا</option>
+                                        <option>برشلونة – إسبانيا</option>
+                                        <option>مراكش – المغرب</option>
+                                        <option>مصر</option>
+                                        <option>مكة المكرمة</option>
+                                        <option>أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label>تاريخ السفر المقترح</label>
+                                    <input type="date" />
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>عدد المسافرين</label>
+                                    <select>
+                                        <option>١ شخص</option>
+                                        <option>٢ شخصين</option>
+                                        <option>٣-٤ أشخاص</option>
+                                        <option>٥-١٠ أشخاص</option>
+                                        <option>١١ فأكثر (رحلة جماعية)</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label>الميزانية التقريبية</label>
+                                    <select>
+                                        <option>أقل من ١٠٠٠ دت</option>
+                                        <option>١٠٠٠ – ٢٠٠٠ دت</option>
+                                        <option>٢٠٠٠ – ٣٠٠٠ دت</option>
+                                        <option>٣٠٠٠ – ٥٠٠٠ دت</option>
+                                        <option>أكثر من ٥٠٠٠ دت</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label>رسالتك وطلباتك الخاصة</label>
+                                <textarea
+                                    placeholder="أخبرنا أكثر عن رحلتك الحلم، احتياجاتك الخاصة، أو أي استفسار تريده..."></textarea>
+                            </div>
+
+                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+                                <input type="checkbox" id="terms"
+                                    style="width:18px;height:18px;accent-color:var(--gold);" required />
+                                <label for="terms" style="color:var(--text-muted);font-size:0.88rem;">أوافق على <a
+                                        href="#" style="color:var(--gold);">شروط الاستخدام</a> و<a href="#"
+                                        style="color:var(--gold);">سياسة الخصوصية</a></label>
+                            </div>
+
+                            <button type="submit" class="btn btn-gold btn-lg"
+                                style="width:100%;justify-content:center;">
+                                <i class="fas fa-paper-plane"></i> أرسل طلبك الآن
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contact -->
+    <section style="background:var(--dark3);padding:60px 0;">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-life-ring"></i> دعم الطوارئ</div>
+                <h2 class="section-title">أنت في <span>السفر؟ نحن معك!</span></h2>
+                <div class="divider"></div>
+            </div>
+            <div class="grid-3 reveal">
+                <div class="service-card">
+                    <div class="service-icon">🚨</div>
+                    <h3>خط الطوارئ ٢٤/٧</h3>
+                    <p>إذا واجهت مشكلة خلال سفرك، اتصل بخط الطوارئ الخاص بنا المتاح على مدار الساعة طوال السنة.</p>
+                    <br /><a href="tel:+21698000000" class="btn btn-primary"
+                        style="width:100%;justify-content:center;"><i class="fas fa-phone"></i> +216 98 000 000</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>واتساب مباشر</h3>
+                    <p>أرسل رسالة واتساب في أي وقت. فريقنا يراقب الرسائل ٢٤ ساعة ويرد في أقرب وقت.</p>
+                    <br /><a href="https://wa.me/21698000000" class="btn btn-primary"
+                        style="width:100%;justify-content:center;background:linear-gradient(135deg,#128C7E,#25D366);"
+                        target="_blank"><i class="fab fa-whatsapp"></i> ابدأ محادثة</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✉️</div>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>للطلبات الغير عاجلة، راسلنا عبر البريد الإلكتروني ونضمن الرد خلال ٢٤ ساعة في أيام العمل.</p>
+                    <br /><a href="mailto:info@aljanna-voyages.tn" class="btn btn-primary"
+                        style="width:100%;justify-content:center;"><i class="fas fa-envelope"></i> راسلنا الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <img src="images/logo.png" alt="شعار وكالة الجنة"
+                                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+                            <div>
+                                <div class="name">وكالة الجنة للأسفار</div>
+                                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+                            </div>
+                        </div>
+                        <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية
+                            من تونس إلى
+                            كل العالم بمعايير احترافية عالية.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+                            <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+                            <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>وجهاتنا</h4>
+                        <ul>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>تواصل معنا</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 71 000 000 <br />+216 98 000 000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aljanna-voyages.tn</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الإلغاء</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+    <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="js/main.js"></script>
+    <script>
+        const hbg = document.getElementById('hamburger'); const mNav = document.querySelector('.mobile-nav');
+        if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+    </script>
+</body>
+
+</html>

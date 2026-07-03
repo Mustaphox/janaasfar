@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وكالة الجنة للأسفار – أفضل وكالة سياحية في تونس</title>
+  <meta name="description"
+    content="وكالة الجنة للأسفار – رحلاتك إلى الجنة تبدأ من تونس. أفضل العروض السياحية إلى أوروبا، آسيا، والعالم العربي." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+        style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+    <div class="preloader-text">وكالة الجنة للأسفار</div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+        <div class="logo-text">
+          <span class="name">وكالة الجنة للأسفار</span>
+          <span class="tagline">AGENCE AL-JANNA VOYAGES • TUNIS</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="destinations.html">الوجهات</a>
+        <a href="packages.html">العروض</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+      <div class="nav-cta">
+        <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div>
+        <a href="contact.html" class="btn btn-gold">احجز الآن</a>
+      </div>
+      <div class="nav-hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav">
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="about.html">🏢 من نحن</a>
+    <a href="destinations.html">🗺️ الوجهات</a>
+    <a href="packages.html">📦 العروض</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image: url('images/hero_bg.png');"></div>
+    <canvas id="heroCanvas" class="hero-particles"></canvas>
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i>
+          وكالة معتمدة من قِبل وزارة السياحة التونسية
+        </div>
+        <h1 class="hero-title">
+          رحلتك إلى
+          <span class="highlight">الجنة</span>
+          <br />تبدأ من هنا
+        </h1>
+        <p class="hero-subtitle">اكتشف العالم مع وكالة الجنة للأسفار</p>
+        <p class="hero-desc">
+          نقدم لك تجارب سفر استثنائية لا تُنسى. من شواطئ جربة الذهبية إلى أبراج دبي الشاهقة،
+          ومن عبق باريس إلى مفتن إسطنبول — نحن نصنع لك ذكريات تدوم العمر.
+          أكثر من ١٥ عامًا من الخبرة في رعاية المسافرين التونسيين.
+        </p>
+        <div class="hero-actions">
+          <a href="packages.html" class="btn btn-gold btn-lg"><i class="fas fa-suitcase-rolling"></i> اكتشف العروض</a>
+          <a href="destinations.html" class="btn btn-outline btn-lg"><i class="fas fa-globe-africa"></i> وجهاتنا
+            السياحية</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-count="15000">0</span>
+            <span class="stat-label">عميل سعيد</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="85">0</span>
+            <span class="stat-label">وجهة سياحية</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="15">0</span>
+            <span class="stat-label">سنة خبرة</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="98">0</span>
+            <span class="stat-label">% نسبة رضا</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse"></div>
+      <span>تمرر للأسفل</span>
+    </div>
+  </section>
+
+  <!-- SEARCH WIDGET -->
+  <section style="padding: 0 0 60px; background: var(--dark2); position:relative; z-index:10; margin-top:-1px;">
+    <div class="container">
+      <div class="search-widget" style="margin-top:-60px;">
+        <div class="search-tabs">
+          <button class="search-tab active"><i class="fas fa-plane"></i> رحلات جوية</button>
+          <button class="search-tab"><i class="fas fa-hotel"></i> فنادق</button>
+          <button class="search-tab"><i class="fas fa-box"></i> باقات شاملة</button>
+          <button class="search-tab"><i class="fas fa-umbrella-beach"></i> عطلات</button>
+        </div>
+        <div class="search-form">
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> من أين تنطلق؟</label>
+            <div class="input-wrap">
+              <i class="fas fa-plane-departure"></i>
+              <input type="text" placeholder="تونس – مطار قرطاج" value="تونس – قرطاج" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-map-pin"></i> وجهتك</label>
+            <div class="input-wrap">
+              <i class="fas fa-plane-arrival"></i>
+              <select>
+                <option>اختر الوجهة</option>
+                <option>باريس – فرنسا</option>
+                <option>إسطنبول – تركيا</option>
+                <option>دبي – الإمارات</option>
+                <option>المالديف</option>
+                <option>روما – إيطاليا</option>
+                <option>برشلونة – إسبانيا</option>
+                <option>مراكش – المغرب</option>
+                <option>القاهرة – مصر</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-calendar-alt"></i> تاريخ المغادرة</label>
+            <div class="input-wrap">
+              <i class="fas fa-calendar"></i>
+              <input type="date" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg"><i class="fas fa-search"></i> ابحث عن رحلتك</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DESTINATIONS -->
+  <section class="section-pad" style="background: var(--dark2); position:relative; overflow:hidden;">
+    <div class="abs-decor abs-decor-1"></div>
+    <div class="abs-decor abs-decor-2"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-header reveal">
+        <div class="section-tag"><i class="fas fa-compass"></i> وجهاتنا المميزة</div>
+        <h2 class="section-title">اكتشف <span>أجمل الوجهات</span></h2>
+        <div class="divider"></div>
+        <p class="section-desc">نوفر لك رحلات مدروسة بعناية إلى أكثر الوجهات السياحية سحرًا وجمالاً في العالم</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;" class="reveal">
+        <button class="btn btn-primary" data-filter="all"
+          style="border-radius:50px;padding:10px 22px;font-size:0.9rem;">الكل</button>
+        <button class="btn btn-outline" data-filter="europe"
+          style="border-radius:50px;padding:10px 22px;font-size:0.9rem;">أوروبا</button>
+        <button class="btn btn-outline" data-filter="gulf"
+          style="border-radius:50px;padding:10px 22px;font-size:0.9rem;">الخليج</button>
+        <button class="btn btn-outline" data-filter="asia"
+          style="border-radius:50px;padding:10px 22px;font-size:0.9rem;">آسيا</button>
+        <button class="btn btn-outline" data-filter="africa"
+          style="border-radius:50px;padding:10px 22px;font-size:0.9rem;">إفريقيا</button>
+      </div>
+
+      <div class="grid-3 reveal">
+        <!-- Paris -->
+        <div class="dest-card" data-cat="europe">
+          <img src="images/dest_paris.png" alt="باريس" />
+          <div class="dest-card-badge">الأكثر طلبًا</div>
+          <div class="dest-card-overlay">
+            <div class="dest-card-country">🇫🇷 فرنسا</div>
+            <h3>باريس – مدينة النور</h3>
+            <div class="dest-card-meta">
+              <span><i class="fas fa-clock"></i> 7 أيام</span>
+              <span><i class="fas fa-star"></i> 4.9</span>
+            </div>
+            <div class="dest-card-price">ابتداءً من <strong>1,850 دت</strong> <span>/ شخص</span></div>
+          </div>
+        </div>
+        <!-- Istanbul -->
+        <div class="dest-card" data-cat="europe">
+          <img src="images/dest_istanbul.png" alt="إسطنبول" />
+          <div class="dest-card-badge">عرض مميز</div>
+          <div class="dest-card-overlay">
+            <div class="dest-card-country">🇹🇷 تركيا</div>
+            <h3>إسطنبول – جسر القارتين</h3>
+            <div class="dest-card-meta">
+              <span><i class="fas fa-clock"></i> 6 أيام</span>
+              <span><i class="fas fa-star"></i> 4.8</span>
+            </div>
+            <div class="dest-card-price">ابتداءً من <strong>1,450 دت</strong> <span>/ شخص</span></div>
+          </div>
+        </div>
+        <!-- Dubai -->
+        <div class="dest-card" data-cat="gulf">
+          <img src="images/dest_dubai.png" alt="دبي" />
+          <div class="dest-card-badge">فاخر</div>
+          <div class="dest-card-overlay">
+            <div class="dest-card-country">🇦🇪 الإمارات</div>
+            <h3>دبي – مدينة المستقبل</h3>
+            <div class="dest-card-meta">
+              <span><i class="fas fa-clock"></i> 8 أيام</span>
+              <span><i class="fas fa-star"></i> 4.9</span>
+            </div>
+            <div class="dest-card-price">ابتداءً من <strong>2,200 دت</strong> <span>/ شخص</span></div>
+          </div>
+        </div>
+        <!-- Maldives -->
+        <div class="dest-card" data-cat="asia">
+          <img src="images/dest_maldives.png" alt="المالديف" />
+          <div class="dest-card-badge">جنة على الأرض</div>
+          <div class="dest-card-overlay">
+            <div class="dest-card-country">🏝️ المالديف</div>
+            <h3>المالديف – الفردوس الأزرق</h3>
+            <div class="dest-card-meta">
+              <span><i class="fas fa-clock"></i> 10 أيام</span>
+              <span><i class="fas fa-star"></i> 5.0</span>
+            </div>
+            <div class="dest-card-price">ابتداءً من <strong>3,500 دت</strong> <span>/ شخص</span></div>
+          </div>
+        </div>
+        <!-- Rome -->
+        <div class="dest-card" data-cat="europe">
+          <img src="images/dest_rome.png" alt="روما" />
+          <div class="dest-card-overlay">
+            <div class="dest-card-country">🇮🇹 إيطاليا</div>
+            <h3>روما – المدينة الأبدية</h3>
+            <div class="dest-card-meta">
+              <span><i class="fas fa-clock"></i> 7 أيام</span>
+              <span><i class="fas fa-star"></i> 4.7</span>
+            </div>
+            <div class="dest-card-price">ابتداءً من <strong>1,950 دت</strong> <span>/ شخص</span></div>
+          </div>
+        </div>
+        <!-- Barcelona -->
+        <div class="dest-card" data-cat="europe">
+          <img src="images/dest_barcelona.png" alt="برشلونة" />
+          <div class="dest-card-overlay">
+            <div class="dest-card-country">🇪🇸 إسبانيا</div>
+            <h3>برشلونة – الفن والحياة</h3>
+            <div class="dest-card-meta">
+              <span><i class="fas fa-clock"></i> 6 أيام</span>
+              <span><i class="fas fa-star"></i> 4.8</span>
+            </div>
+            <div class="dest-card-price">ابتداءً من <strong>1,750 دت</strong> <span>/ شخص</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:48px;">
+        <a href="destinations.html" class="btn btn-outline btn-lg"><i class="fas fa-globe"></i> عرض جميع الوجهات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section-pad" style="background: var(--dark3); position:relative; overflow:hidden;">
+    <div class="abs-decor"
+      style="width:500px;height:500px;background:rgba(201,168,76,0.06);top:50%;left:50%;transform:translate(-50%,-50%);">
+    </div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-header reveal">
+        <div class="section-tag"><i class="fas fa-trophy"></i> لماذا نحن؟</div>
+        <h2 class="section-title">لماذا تختار <span>وكالة الجنة</span>؟</h2>
+        <div class="divider"></div>
+        <p class="section-desc">نفرق عن غيرنا بالجودة والاحترافية والاهتمام بكل تفصيلة في رحلتك</p>
+      </div>
+      <div class="why-us-grid">
+        <div class="why-card reveal delay-1">
+          <div class="why-icon">🎯</div>
+          <div>
+            <h4>برامج مصممة خصيصاً لك</h4>
+            <p>نبني برنامج رحلتك وفق احتياجاتك وميزانيتك وأذواقك الخاصة. لا قوالب جاهزة — كل رحلة فريدة.</p>
+          </div>
+        </div>
+        <div class="why-card reveal delay-2">
+          <div class="why-icon">🛡️</div>
+          <div>
+            <h4>ضمان أفضل الأسعار</h4>
+            <p>نضمن لك أفضل الأسعار المتاحة في السوق بفضل شراكاتنا مع كبرى شركات الطيران والفنادق العالمية.</p>
+          </div>
+        </div>
+        <div class="why-card reveal delay-3">
+          <div class="why-icon">🌙</div>
+          <div>
+            <h4>دعم على مدار الساعة</h4>
+            <p>فريق متخصص يرافقك قبل وأثناء وبعد رحلتك. نحن معك في أي وقت، في أي مكان من العالم.</p>
+          </div>
+        </div>
+        <div class="why-card reveal delay-1">
+          <div class="why-icon">⭐</div>
+          <div>
+            <h4>فنادق بمعايير عالمية</h4>
+            <p>نختار لك أفضل الفنادق المرتبة بـ 4 و5 نجوم مع ضمان الجودة والسلامة والراحة.</p>
+          </div>
+        </div>
+        <div class="why-card reveal delay-2">
+          <div class="why-icon">✈️</div>
+          <div>
+            <h4>شراكة مع كبرى الخطوط</h4>
+            <p>نتعاون مع تونس الإيرباص، التركية، الإمارات، فلاي دبي وغيرها لتوفير أفضل خيارات الطيران.</p>
+          </div>
+        </div>
+        <div class="why-card reveal delay-3">
+          <div class="why-icon">🔐</div>
+          <div>
+            <h4>تأمين سفر شامل</h4>
+            <p>نوفر تغطية تأمينية شاملة تحميك من المفاجآت غير المتوقعة وتضمن سفرًا آمنًا بلا قلق.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PACKAGES -->
+  <section class="section-pad" style="background: var(--dark2); position:relative; overflow:hidden;">
+    <div class="abs-decor abs-decor-3"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-header reveal">
+        <div class="section-tag"><i class="fas fa-gift"></i> عروضنا المميزة</div>
+        <h2 class="section-title">باقاتنا <span>الشهيرة</span></h2>
+        <div class="divider"></div>
+        <p class="section-desc">عروض سياحية احترافية رفيعة المستوى لكل الميزانيات والأذواق</p>
+      </div>
+      <div class="grid-3 reveal">
+        <!-- Package 1 -->
+        <div class="pkg-card">
+          <img src="images/dest_istanbul.png" alt="باقة إسطنبول الكلاسيكية" />
+          <div class="pkg-card-body">
+            <div class="pkg-card-type">باقة ثقافية</div>
+            <h3>إسطنبول الكلاسيكية – 6 أيام</h3>
+            <ul class="pkg-card-features">
+              <li><i class="fas fa-check-circle"></i> تذاكر طيران ذهاب وإياب</li>
+              <li><i class="fas fa-check-circle"></i> فندق 4 نجوم في تقسيم</li>
+              <li><i class="fas fa-check-circle"></i> وجبة إفطار يومية</li>
+              <li><i class="fas fa-check-circle"></i> جولات سياحية مع مرشد</li>
+              <li><i class="fas fa-check-circle"></i> نقل من وإلى المطار</li>
+            </ul>
+            <div class="pkg-card-footer">
+              <div class="pkg-price">
+                <span class="from">ابتداءً من</span>
+                <span><span class="amount">1,450</span> <span class="currency">دت</span></span>
+              </div>
+              <a href="packages.html" class="btn btn-primary">احجز الآن</a>
+            </div>
+          </div>
+        </div>
+        <!-- Package 2 -->
+        <div class="pkg-card" style="border-color: rgba(201,168,76,0.4); box-shadow: var(--shadow-gold);">
+          <div style="position:relative;">
+            <img src="images/dest_dubai.png" alt="باقة دبي الفاخرة" />
+            <div
+              style="position:absolute;top:16px;right:16px;background:var(--gradient-gold);color:var(--dark);padding:6px 18px;border-radius:20px;font-weight:800;font-size:0.85rem;">
+              الأكثر حجزاً ⭐</div>
+          </div>
+          <div class="pkg-card-body">
+            <div class="pkg-card-type"
+              style="background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.3);color:var(--gold);">باقة فاخرة
+            </div>
+            <h3>دبي الذهبية – 8 أيام</h3>
+            <ul class="pkg-card-features">
+              <li><i class="fas fa-check-circle"></i> طيران مباشر مريح</li>
+              <li><i class="fas fa-check-circle"></i> فندق 5 نجوم فاخر</li>
+              <li><i class="fas fa-check-circle"></i> إفطار + عشاء يومي</li>
+              <li><i class="fas fa-check-circle"></i> رحلة برج خليفة + حديقة دبي</li>
+              <li><i class="fas fa-check-circle"></i> تأمين سفر شامل</li>
+            </ul>
+            <div class="pkg-card-footer">
+              <div class="pkg-price">
+                <span class="from">ابتداءً من</span>
+                <span><span class="amount">2,200</span> <span class="currency">دت</span></span>
+              </div>
+              <a href="packages.html" class="btn btn-gold">احجز الآن</a>
+            </div>
+          </div>
+        </div>
+        <!-- Package 3 -->
+        <div class="pkg-card">
+          <img src="images/dest_paris.png" alt="باقة باريس الرومانسية" />
+          <div class="pkg-card-body">
+            <div class="pkg-card-type">باقة رومانسية</div>
+            <h3>باريس – عاشقَان في مدينة النور</h3>
+            <ul class="pkg-card-features">
+              <li><i class="fas fa-check-circle"></i> تذاكر طيران بالدرجة الأولى</li>
+              <li><i class="fas fa-check-circle"></i> فندق 5 نجوم بإطلالة على برج إيفل</li>
+              <li><i class="fas fa-check-circle"></i> وجبات رومانسية مختارة</li>
+              <li><i class="fas fa-check-circle"></i> جولة بالقارب على نهر السين</li>
+              <li><i class="fas fa-check-circle"></i> زيارة فرساي + اللوفر</li>
+            </ul>
+            <div class="pkg-card-footer">
+              <div class="pkg-price">
+                <span class="from">ابتداءً من</span>
+                <span><span class="amount">2,850</span> <span class="currency">دت</span></span>
+              </div>
+              <a href="packages.html" class="btn btn-primary">احجز الآن</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:48px;">
+        <a href="packages.html" class="btn btn-gold btn-lg"><i class="fas fa-boxes"></i> عرض جميع الباقات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section-pad" style="background: var(--dark3);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><i class="fas fa-concierge-bell"></i> خدماتنا</div>
+        <h2 class="section-title">خدمات <span>متكاملة</span> لرحلة مثالية</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-4 reveal">
+        <div class="service-card">
+          <div class="service-icon">✈️</div>
+          <h3>حجوزات الطيران</h3>
+          <p>أفضل الأسعار على جميع الخطوط الجوية الدولية مع ضمان المقاعد وخدمة مميزة</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏨</div>
+          <h3>حجوزات الفنادق</h3>
+          <p>اختيار من بين آلاف الفنادق حول العالم بتصنيفات من 3 إلى 7 نجوم وفق ميزانيتك</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛂</div>
+          <h3>تأشيرات السفر</h3>
+          <p>نتولى معالجة جميع طلبات التأشيرة باحترافية ودقة لأكثر من 50 دولة حول العالم</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚌</div>
+          <h3>نقل وجولات</h3>
+          <p>خدمات نقل مريحة وجولات سياحية منظمة مع مرشدين سياحيين محترفين</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+    <div class="abs-decor abs-decor-1" style="top:20%;left:-50px;opacity:0.5;"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-header reveal">
+        <div class="section-tag"><i class="fas fa-comments"></i> آراء عملائنا</div>
+        <h2 class="section-title">ماذا يقولون <span>عنا؟</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="testimonial-card">
+          <div class="quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p>رحلة إسطنبول كانت حلماً حقيقياً! التنظيم كان مثالياً من أول يوم إلى آخر يوم، والمرشد السياحي كان رائعاً.
+            سنعود بالتأكيد مع وكالة الجنة.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-author-img">ن</div>
+            <div class="testimonial-author-info">
+              <div class="name">نورة بن سالم</div>
+              <div class="role">تونس — رحلة عائلية إلى إسطنبول</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p>سافرنا إلى دبي مع الوكالة وكانت التجربة رائعة بكل معنى الكلمة. الفندق كان ممتازاً والخدمة لا تُصدق. أنصح كل
+            التونسيين بهذه الوكالة المحترفة.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-author-img">م</div>
+            <div class="testimonial-author-info">
+              <div class="name">محمد العربي</div>
+              <div class="role">صفاقس — رحلة شهر العسل إلى دبي</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote">"</div>
+          <div class="stars">★★★★★</div>
+          <p>الاحترافية والصدق في التعامل هو ما يميز وكالة الجنة. أسعار عادلة ومنصفة، وخدمة عملاء متاحة 24/24. شكراً على
+            رحلة باريس التي لن أنساها!</p>
+          <div class="testimonial-author">
+            <div class="testimonial-author-img">ل</div>
+            <div class="testimonial-author-info">
+              <div class="name">لمياء القاسمي</div>
+              <div class="role">تونس العاصمة — باريس</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section
+    style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--dark3) 100%); padding: 80px 0; position:relative;overflow:hidden;">
+    <div class="abs-decor"
+      style="width:600px;height:600px;background:rgba(201,168,76,0.07);top:50%;left:50%;transform:translate(-50%,-50%);">
+    </div>
+    <div class="container" style="position:relative;z-index:1;text-align:center;">
+      <div class="section-tag reveal"><i class="fas fa-envelope"></i> نشرتنا الإخبارية</div>
+      <h2 class="section-title reveal" style="max-width:600px;margin:16px auto;">لا تفوّت أي عرض سياحي مميز!</h2>
+      <p class="section-desc reveal" style="margin-bottom:36px;">اشترك في قائمتنا البريدية واحصل على أحدث العروض وأفضل
+        الأسعار مباشرة في بريدك الإلكتروني</p>
+      <form id="newsletterForm" style="display:flex;gap:12px;max-width:520px;margin:0 auto;" class="reveal">
+        <input type="email" placeholder="بريدك الإلكتروني..." required
+          style="flex:1;padding:14px 20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50px;color:white;font-family:Tajawal,sans-serif;font-size:1rem;outline:none;" />
+        <button type="submit" class="btn btn-gold">اشترك الآن</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section" style="background:var(--dark);">
+    <div class="container">
+      <div class="cta-content">
+        <div class="section-tag reveal"><i class="fas fa-phone-alt"></i> تواصل معنا</div>
+        <h2 class="reveal">هل أنت مستعد لرحلة <span class="text-gold">لا تُنسى؟</span></h2>
+        <p class="reveal">فريقنا المتخصص جاهز لمساعدتك في التخطيط لرحلة أحلامك. تواصل معنا الآن واحصل على استشارة
+          مجانية.</p>
+        <div class="cta-actions reveal">
+          <a href="contact.html" class="btn btn-gold btn-lg"><i class="fas fa-envelope"></i> تواصل معنا</a>
+          <a href="tel:+21671000000" class="btn btn-outline btn-lg"><i class="fas fa-phone"></i> +216 71 000 000</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+              <div>
+                <div class="name">وكالة الجنة للأسفار</div>
+                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+              </div>
+            </div>
+            <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية من تونس إلى
+              كل العالم بمعايير احترافية عالية.</p>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+              <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+              <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+              <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+              <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>وجهاتنا</h4>
+            <ul>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+              <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>تواصل معنا</h4>
+            <div class="footer-contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+216 71 000 000 <br />+216 98 000 000</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@aljanna-voyages.tn</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-clock"></i>
+              <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+        <div class="footer-bottom-links">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+          <a href="#">سياسة الإلغاء</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Buttons -->
+  <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Hamburger init
+    const hbg = document.getElementById('hamburger');
+    const mNav = document.querySelector('.mobile-nav');
+    if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+  </script>
+</body>
+
+</html>

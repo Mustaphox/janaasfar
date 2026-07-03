@@ -1,0 +1,579 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المدونة – وكالة الجنة للأسفار</title>
+    <meta name="description"
+        content="مدونة وكالة الجنة للأسفار – نصائح السفر، أفضل الوجهات، دليل المسافر التونسي، وأحدث عروض السياحة." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .blog-featured {
+            background: var(--surface);
+            border: 1px solid rgba(11, 124, 110, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 60px;
+        }
+
+        .blog-featured:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .blog-featured img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-featured-body {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .blog-featured-cat {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: var(--dark);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .blog-featured-body h2 {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .blog-featured-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        .blog-featured-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .blog-featured-meta i {
+            color: var(--gold);
+        }
+
+        .blog-sidebar-widget {
+            background: var(--surface);
+            border: 1px solid rgba(11, 124, 110, 0.15);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .blog-sidebar-widget h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gradient-gold);
+            border-bottom: none;
+            position: relative;
+        }
+
+        .blog-sidebar-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: var(--gradient-gold);
+            border-radius: 1px;
+        }
+
+        .popular-post {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .popular-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .popular-post img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .popular-post-info h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .popular-post-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-item {
+            background: rgba(11, 124, 110, 0.1);
+            border: 1px solid rgba(11, 124, 110, 0.25);
+            color: var(--primary-light);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tag-item:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .blog-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+        }
+
+        @media(max-width:1000px) {
+            .blog-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-featured {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+            .blog-featured-body {
+                padding: 28px;
+            }
+
+            .blog-featured-body h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+        <div class="preloader-text">وكالة الجنة للأسفار</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+                <div class="logo-text"><span class="name">وكالة الجنة للأسفار</span><span class="tagline">AGENCE
+                        AL-JANNA VOYAGES • TUNIS</span></div>
+            </a>
+            <div class="nav-links"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+                    href="destinations.html">الوجهات</a><a href="packages.html">العروض</a><a href="contact.html">اتصل
+                    بنا</a></div>
+            <div class="nav-cta">
+                <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div><a href="contact.html"
+                    class="btn btn-gold">احجز الآن</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">🏢 من نحن</a>
+        <a href="destinations.html">🗺️ الوجهات</a>
+        <a href="packages.html">📦 العروض</a>
+        <a href="contact.html">📞 اتصل بنا</a>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('images/gallery_abstract.png');"></div>
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>مدونتنا <span>السياحية</span></h1>
+                <p style="color:var(--text-muted);font-size:1.1rem;margin-bottom:16px;">نصائح، تجارب، وإلهام للمسافر
+                    التونسي</p>
+                <div class="breadcrumb"><a href="index.html">الرئيسية</a><span class="sep"><i
+                            class="fas fa-chevron-left"></i></span><span>المدونة</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+        <div class="abs-decor abs-decor-1"></div>
+        <div class="container" style="position:relative;z-index:1;">
+
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-pen-nib"></i> مقالاتنا</div>
+                <h2 class="section-title">إلهام سفر <span>لا ينتهي</span></h2>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Featured Article -->
+            <div class="blog-featured reveal">
+                <img src="images/dest_istanbul.png" alt="إسطنبول" />
+                <div class="blog-featured-body">
+                    <span class="blog-featured-cat">الأكثر قراءة</span>
+                    <h2>إسطنبول في ٦ أيام: دليلك الكامل للمسافر التونسي</h2>
+                    <div class="blog-featured-meta">
+                        <span><i class="fas fa-user"></i> كريم المنصوري</span>
+                        <span><i class="fas fa-calendar"></i> ١٥ يونيو ٢٠٢٦</span>
+                        <span><i class="fas fa-clock"></i> ٨ دقائق قراءة</span>
+                    </div>
+                    <p>إسطنبول مدينة تأخذك بعيدًا عن كل شيء وتجعلك في قلب التاريخ والحداثة في آنٍ واحد. في هذا الدليل
+                        المفصل نكشف لك كيف تقضي ٦ أيام استثنائية في المدينة التي تجمع القارتين...</p>
+                    <a href="#" class="btn btn-gold"><i class="fas fa-arrow-left"></i> اقرأ المقال كاملاً</a>
+                </div>
+            </div>
+
+            <!-- Blog Layout -->
+            <div class="blog-layout">
+                <!-- Articles -->
+                <div>
+                    <div class="grid-2">
+
+                        <div class="blog-card reveal">
+                            <div class="blog-card-img">
+                                <img src="images/dest_paris.png" alt="باريس" />
+                                <span class="blog-card-cat">الوجهات</span>
+                            </div>
+                            <div class="blog-card-body">
+                                <div class="blog-card-date"><i class="fas fa-calendar"></i> ١٠ يونيو ٢٠٢٦</div>
+                                <h3>باريس بميزانية محدودة: كيف توفر ٣٠٪ من تكاليف رحلتك؟</h3>
+                                <p>باريس ليست حكرًا على أصحاب الميزانيات الكبيرة. اكتشف أسرار التوفير في الأكل والتنقل
+                                    والإقامة...</p>
+                                <a href="#" class="blog-card-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="blog-card reveal delay-1">
+                            <div class="blog-card-img">
+                                <img src="images/dest_dubai.png" alt="دبي" />
+                                <span class="blog-card-cat">تجارب</span>
+                            </div>
+                            <div class="blog-card-body">
+                                <div class="blog-card-date"><i class="fas fa-calendar"></i> ٥ يونيو ٢٠٢٦</div>
+                                <h3>أسبوع في دبي: تجربة شخصية لا تُصدق رواها أحد عملائنا</h3>
+                                <p>شارك معنا عميلنا خالد ما عاشه في دبي من مغامرات وجمال وفخر لم يتوقعه...</p>
+                                <a href="#" class="blog-card-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="blog-card reveal delay-2">
+                            <div class="blog-card-img">
+                                <img src="images/dest_maldives.png" alt="المالديف" />
+                                <span class="blog-card-cat">نصائح</span>
+                            </div>
+                            <div class="blog-card-body">
+                                <div class="blog-card-date"><i class="fas fa-calendar"></i> ١ يونيو ٢٠٢٦</div>
+                                <h3>المالديف: ٧ أشياء يجب أن تعرفها قبل السفر</h3>
+                                <p>قبل أن تحجز في المالديف، اقرأ هذا الدليل الضروري لتتجنب المفاجآت وتستمتع بأقصى
+                                    درجة...</p>
+                                <a href="#" class="blog-card-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="blog-card reveal delay-3">
+                            <div class="blog-card-img">
+                                <img src="images/dest_rome.png" alt="روما" />
+                                <span class="blog-card-cat">التاريخ</span>
+                            </div>
+                            <div class="blog-card-body">
+                                <div class="blog-card-date"><i class="fas fa-calendar"></i> ٢٠ مايو ٢٠٢٦</div>
+                                <h3>روما كما لم تعرفها من قبل: ٥ أحياء ستُفاجؤ بها</h3>
+                                <p>الكولوسيوم والفاتيكان معروفان، لكن هناك أحياء سرية في روما ستسرق قلبك تماماً...</p>
+                                <a href="#" class="blog-card-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="blog-card reveal">
+                            <div class="blog-card-img">
+                                <img src="images/dest_barcelona.png" alt="برشلونة" />
+                                <span class="blog-card-cat">الطعام</span>
+                            </div>
+                            <div class="blog-card-body">
+                                <div class="blog-card-date"><i class="fas fa-calendar"></i> ١٥ مايو ٢٠٢٦</div>
+                                <h3>أكل برشلونة: دليل للمسافر العربي في مطابخ كتالونيا</h3>
+                                <p>دليل شامل حلال لألذ مطاعم برشلونة التي ترضي الذوق العربي وتقدم مأكولات البحر
+                                    المتوسط...</p>
+                                <a href="#" class="blog-card-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="blog-card reveal delay-1">
+                            <div class="blog-card-img">
+                                <img src="images/hero_bg.png" alt="تونسية" />
+                                <span class="blog-card-cat">عمرة</span>
+                            </div>
+                            <div class="blog-card-body">
+                                <div class="blog-card-date"><i class="fas fa-calendar"></i> ١٠ مايو ٢٠٢٦</div>
+                                <h3>دليل العمرة من تونس: التحضير والإجراءات والنصائح الروحية</h3>
+                                <p>كل ما تحتاج معرفته قبل السفر لأداء العمرة: الأوراق المطلوبة، الإجراءات، النصائح
+                                    الصحية...</p>
+                                <a href="#" class="blog-card-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div style="display:flex;justify-content:center;gap:8px;margin-top:48px;" class="reveal">
+                        <a href="#"
+                            style="width:40px;height:40px;background:var(--gradient-primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">١</a>
+                        <a href="#"
+                            style="width:40px;height:40px;background:var(--surface);border:1px solid rgba(11,124,110,0.3);color:var(--text-muted);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;transition:var(--transition);">٢</a>
+                        <a href="#"
+                            style="width:40px;height:40px;background:var(--surface);border:1px solid rgba(11,124,110,0.3);color:var(--text-muted);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">٣</a>
+                        <a href="#"
+                            style="width:40px;height:40px;background:var(--surface);border:1px solid rgba(11,124,110,0.3);color:var(--text-muted);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">←</a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="reveal delay-3">
+                    <!-- Search -->
+                    <div class="blog-sidebar-widget">
+                        <h3 style="margin-bottom:20px;">بحث في المدونة</h3>
+                        <div style="display:flex;gap:10px;margin-top:20px;">
+                            <input type="search" placeholder="ابحث عن مقال..."
+                                style="flex:1;padding:12px 16px;background:rgba(7,14,13,0.6);border:1px solid rgba(11,124,110,0.4);border-radius:10px;color:white;font-family:Tajawal,sans-serif;outline:none;" />
+                            <button class="btn btn-primary" style="padding:12px 16px;"><i
+                                    class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Popular Posts -->
+                    <div class="blog-sidebar-widget">
+                        <h3 style="margin-bottom:20px;">الأكثر قراءة</h3>
+                        <div style="margin-top:20px;">
+                            <div class="popular-post">
+                                <img src="images/dest_istanbul.png" alt="إسطنبول" />
+                                <div class="popular-post-info">
+                                    <h4>دليل إسطنبول الكامل</h4>
+                                    <span><i class="fas fa-eye" style="color:var(--gold);margin-left:4px;"></i> ١٢,٥٠٠
+                                        مشاهدة</span>
+                                </div>
+                            </div>
+                            <div class="popular-post">
+                                <img src="images/dest_dubai.png" alt="دبي" />
+                                <div class="popular-post-info">
+                                    <h4>أسبوع في دبي – تجربة شخصية</h4>
+                                    <span><i class="fas fa-eye" style="color:var(--gold);margin-left:4px;"></i> ٩,٨٠٠
+                                        مشاهدة</span>
+                                </div>
+                            </div>
+                            <div class="popular-post">
+                                <img src="images/dest_maldives.png" alt="المالديف" />
+                                <div class="popular-post-info">
+                                    <h4>المالديف: ٧ أشياء تعرفها</h4>
+                                    <span><i class="fas fa-eye" style="color:var(--gold);margin-left:4px;"></i> ٨,٢٠٠
+                                        مشاهدة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="blog-sidebar-widget">
+                        <h3 style="margin-bottom:20px;">التصنيفات</h3>
+                        <ul style="margin-top:20px;">
+                            <li
+                                style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+                                <a href="#" style="color:var(--text-muted);transition:var(--transition);"
+                                    onmouseover="this.style.color='var(--gold)'"
+                                    onmouseout="this.style.color='var(--text-muted)'">✈ الوجهات السياحية</a><span
+                                    style="background:rgba(11,124,110,0.2);color:var(--primary-light);padding:2px 10px;border-radius:20px;font-size:0.78rem;">١٨</span>
+                            </li>
+                            <li
+                                style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+                                <a href="#" style="color:var(--text-muted);"
+                                    onmouseover="this.style.color='var(--gold)'"
+                                    onmouseout="this.style.color='var(--text-muted)'">💡 نصائح السفر</a><span
+                                    style="background:rgba(11,124,110,0.2);color:var(--primary-light);padding:2px 10px;border-radius:20px;font-size:0.78rem;">١٢</span>
+                            </li>
+                            <li
+                                style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+                                <a href="#" style="color:var(--text-muted);"
+                                    onmouseover="this.style.color='var(--gold)'"
+                                    onmouseout="this.style.color='var(--text-muted)'">🍽️ الطعام والثقافة</a><span
+                                    style="background:rgba(11,124,110,0.2);color:var(--primary-light);padding:2px 10px;border-radius:20px;font-size:0.78rem;">٨</span>
+                            </li>
+                            <li
+                                style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+                                <a href="#" style="color:var(--text-muted);"
+                                    onmouseover="this.style.color='var(--gold)'"
+                                    onmouseout="this.style.color='var(--text-muted)'">🕌 العمرة والحج</a><span
+                                    style="background:rgba(11,124,110,0.2);color:var(--primary-light);padding:2px 10px;border-radius:20px;font-size:0.78rem;">٦</span>
+                            </li>
+                            <li style="display:flex;justify-content:space-between;padding:10px 0;"><a href="#"
+                                    style="color:var(--text-muted);" onmouseover="this.style.color='var(--gold)'"
+                                    onmouseout="this.style.color='var(--text-muted)'">🎒 مغامرات وتخييم</a><span
+                                    style="background:rgba(11,124,110,0.2);color:var(--primary-light);padding:2px 10px;border-radius:20px;font-size:0.78rem;">٥</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="blog-sidebar-widget">
+                        <h3 style="margin-bottom:20px;">الوسوم الشائعة</h3>
+                        <div class="tag-list" style="margin-top:20px;">
+                            <span class="tag-item">#باريس</span><span class="tag-item">#دبي</span><span
+                                class="tag-item">#إسطنبول</span>
+                            <span class="tag-item">#المالديف</span><span class="tag-item">#رحلات_تونس</span><span
+                                class="tag-item">#عمرة</span>
+                            <span class="tag-item">#أوروبا</span><span class="tag-item">#شهر_عسل</span><span
+                                class="tag-item">#رحلات_عائلية</span>
+                            <span class="tag-item">#تأشيرة</span><span class="tag-item">#فنادق</span><span
+                                class="tag-item">#طيران</span>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="blog-sidebar-widget"
+                        style="background:linear-gradient(135deg,rgba(11,124,110,0.2),rgba(201,168,76,0.1));">
+                        <h3 style="margin-bottom:20px;">اشترك في المدونة</h3>
+                        <p style="color:var(--text-muted);font-size:0.88rem;margin-top:12px;margin-bottom:16px;">احصل
+                            على كل مقال جديد مباشرة في بريدك!</p>
+                        <form id="newsletterForm" style="display:flex;flex-direction:column;gap:10px;">
+                            <input type="email" placeholder="بريدك الإلكتروني" required
+                                style="padding:12px 16px;background:rgba(7,14,13,0.6);border:1px solid rgba(11,124,110,0.4);border-radius:10px;color:white;font-family:Tajawal,sans-serif;outline:none;" />
+                            <button type="submit" class="btn btn-gold">اشترك الآن</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <img src="images/logo.png" alt="شعار وكالة الجنة"
+                                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+                            <div>
+                                <div class="name">وكالة الجنة للأسفار</div>
+                                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+                            </div>
+                        </div>
+                        <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية
+                            من تونس إلى
+                            كل العالم بمعايير احترافية عالية.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+                            <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+                            <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>وجهاتنا</h4>
+                        <ul>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>تواصل معنا</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 71 000 000 <br />+216 98 000 000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aljanna-voyages.tn</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الإلغاء</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+    <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="js/main.js"></script>
+    <script>const hbg = document.getElementById('hamburger'); const mNav = document.querySelector('.mobile-nav'); if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });</script>
+</body>
+
+</html>

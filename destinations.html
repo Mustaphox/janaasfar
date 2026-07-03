@@ -1,0 +1,602 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الوجهات السياحية – وكالة الجنة للأسفار</title>
+    <meta name="description" content="اكتشف أجمل الوجهات السياحية العالمية مع وكالة الجنة للأسفار من تونس. أوروبا، الخليج، آسيا، إفريقيا وأكثر." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        .dest-full-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+    .dest-full-card {
+    background: var(--surface);
+    border: 1px solid rgba(11, 124, 110, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition);
+    }
+
+    .dest-full-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201, 168, 76, 0.3);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .dest-full-card-img {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    }
+
+    .dest-full-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+    }
+
+    .dest-full-card:hover .dest-full-card-img img {
+    transform: scale(1.08);
+    }
+
+    .dest-full-card-img .badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--gradient-gold);
+    color: var(--dark);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    }
+
+    .dest-full-card-info {
+    padding: 24px;
+    }
+
+    .dest-flag {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    }
+
+    .dest-full-card-info h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    }
+
+    .dest-full-card-info p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    }
+
+    .dest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    }
+
+    .dest-tag {
+    background: rgba(11, 124, 110, 0.12);
+    border: 1px solid rgba(11, 124, 110, 0.25);
+    color: var(--primary-light);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    }
+
+    .dest-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .dest-price {
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 900;
+    }
+
+    .dest-price small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+    }
+
+    .filter-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 48px;
+    }
+
+    .filter-btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: 1px solid rgba(11, 124, 110, 0.4);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+    background: var(--gradient-primary);
+    color: #fff;
+    border-color: transparent;
+    }
+
+    @media(max-width:900px) {
+    .dest-full-grid {
+    grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    @media(max-width:600px) {
+    .dest-full-grid {
+    grid-template-columns: 1fr;
+    }
+    }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="preloader-logo"><img src="images/logo.png" alt="شعار وكالة الجنة"
+                style="width:70px;height:70px;border-radius:50%;object-fit:cover;"></div>
+        <div class="preloader-text">وكالة الجنة للأسفار</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><img src="images/logo.png" alt="شعار وكالة الجنة للأسفار" /></div>
+                <div class="logo-text"><span class="name">وكالة الجنة للأسفار</span><span class="tagline">AGENCE
+                        AL-JANNA VOYAGES • TUNIS</span></div>
+            </a>
+            <div class="nav-links"><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a
+                    href="destinations.html" class="active">الوجهات</a><a href="packages.html">العروض</a><a
+                    href="contact.html">اتصل بنا</a></div>
+            <div class="nav-cta">
+                <div class="nav-phone"><i class="fas fa-phone"></i> +216 71 000 000</div><a href="contact.html"
+                    class="btn btn-gold">احجز الآن</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">🏢 من نحن</a>
+        <a href="destinations.html">🗺️ الوجهات</a>
+        <a href="packages.html">📦 العروض</a>
+        <a href="contact.html">📞 اتصل بنا</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-bg" style="background-image:url('images/hero_bg.png');"></div>
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>وجهاتنا <span>السياحية</span></h1>
+                <p style="color:var(--text-muted);font-size:1.1rem;margin-bottom:16px;">اكتشف العالم من خلال أجمل ٨٥
+                    وجهة سياحية</p>
+                <div class="breadcrumb"><a href="index.html">الرئيسية</a><span class="sep"><i
+                            class="fas fa-chevron-left"></i></span><span>الوجهات</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section class="section-pad" style="background:var(--dark2);position:relative;overflow:hidden;">
+        <div class="abs-decor abs-decor-1"></div>
+        <div class="abs-decor abs-decor-2"></div>
+        <div class="container" style="position:relative;z-index:1;">
+
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-globe"></i> استكشف العالم</div>
+                <h2 class="section-title">٨٥+ <span>وجهة</span> سياحية في انتظارك</h2>
+                <div class="divider"></div>
+                <p class="section-desc">من شواطئ البحر المتوسط إلى جزر المحيط الهندي ومن الكنوز العريقة إلى الناطحات
+                    السماء الحديثة</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-wrap reveal">
+                <button class="filter-btn active" data-filter="all">🌍 الكل</button>
+                <button class="filter-btn" data-filter="europe">🏰 أوروبا</button>
+                <button class="filter-btn" data-filter="gulf">🏙️ الخليج</button>
+                <button class="filter-btn" data-filter="asia">🌏 آسيا</button>
+                <button class="filter-btn" data-filter="africa">🌍 إفريقيا والشرق الأوسط</button>
+                <button class="filter-btn" data-filter="beach">🏖️ شاطئية</button>
+            </div>
+
+            <div class="dest-full-grid">
+
+                <!-- Paris -->
+                <div class="dest-full-card reveal delay-1" data-cat="europe">
+                    <div class="dest-full-card-img">
+                        <img src="images/dest_paris.png" alt="باريس" />
+                        <div class="badge">الأكثر طلبًا</div>
+                    </div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇫🇷</div>
+                        <h3>باريس – مدينة النور</h3>
+                        <p>عاصمة الفن والموضة والرومانسية. من برج إيفل الشامخ إلى متحف اللوفر العالمي وحدائق فرساي
+                            الأسطورية.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">ثقافي</span><span class="dest-tag">رومانسي</span><span
+                                class="dest-tag">تسوق</span><span class="dest-tag">متاحف</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">١,٨٥٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Istanbul -->
+                <div class="dest-full-card reveal delay-2" data-cat="europe">
+                    <div class="dest-full-card-img">
+                        <img src="images/dest_istanbul.png" alt="إسطنبول" />
+                        <div class="badge">عرض مميز</div>
+                    </div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇹🇷</div>
+                        <h3>إسطنبول – جسر القارتين</h3>
+                        <p>مدينة تجمع بين التاريخ العريق والحداثة المبهرة. آيا صوفيا، البازار الكبير، جسر البوسفور
+                            الساحر.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">تاريخي</span><span class="dest-tag">تسوق</span><span
+                                class="dest-tag">ترفيهي</span><span class="dest-tag">بحري</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">١,٤٥٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dubai -->
+                <div class="dest-full-card reveal delay-3" data-cat="gulf">
+                    <div class="dest-full-card-img">
+                        <img src="images/dest_dubai.png" alt="دبي" />
+                        <div class="badge">فاخر</div>
+                    </div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇦🇪</div>
+                        <h3>دبي – مدينة المستقبل</h3>
+                        <p>المدينة التي تحوّل المستحيل إلى واقع. برج خليفة، نخلة جميرا، دبي مول، الصحراء الساحرة.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">فاخر</span><span class="dest-tag">تسوق</span><span
+                                class="dest-tag">مغامرة</span><span class="dest-tag">عصري</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">٢,٢٠٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maldives -->
+                <div class="dest-full-card reveal delay-1" data-cat="beach asia">
+                    <div class="dest-full-card-img">
+                        <img src="images/dest_maldives.png" alt="المالديف" />
+                        <div class="badge">جنة على الأرض</div>
+                    </div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🏝️</div>
+                        <h3>جزر المالديف – الفردوس الأزرق</h3>
+                        <p>١,٢٠٠ جزيرة تكوّن أجمل ملجأ للاسترخاء. مياه كريستالية، أسماك زاهية، منتجعات فوق الماء.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">شاطئي</span><span class="dest-tag">رومانسي</span><span
+                                class="dest-tag">غوص</span><span class="dest-tag">استجمام</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">٣,٥٠٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rome -->
+                <div class="dest-full-card reveal delay-2" data-cat="europe">
+                    <div class="dest-full-card-img">
+                        <img src="images/dest_rome.png" alt="روما" />
+                    </div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇮🇹</div>
+                        <h3>روما – المدينة الأبدية</h3>
+                        <p>آلاف السنوات من التاريخ في كل ركن. الكولوسيوم، الفاتيكان، نافورة تريفي، والطعام الإيطالي
+                            الشهير.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">تاريخي</span><span class="dest-tag">ثقافي</span><span
+                                class="dest-tag">طهي</span><span class="dest-tag">عائلي</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">١,٩٥٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barcelona -->
+                <div class="dest-full-card reveal delay-3" data-cat="europe beach">
+                    <div class="dest-full-card-img">
+                        <img src="images/dest_barcelona.png" alt="برشلونة" />
+                    </div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇪🇸</div>
+                        <h3>برشلونة – الفن والحياة</h3>
+                        <p>مدينة تعشق الألوان والموسيقى والبحر. ساغرادا فاميليا، حي القوطي، شواطئ المتوسط الجميلة.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">فن</span><span class="dest-tag">شاطئي</span><span
+                                class="dest-tag">معماري</span><span class="dest-tag">حيوي</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">١,٧٥٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Morocco -->
+                <div class="dest-full-card reveal delay-1" data-cat="africa">
+                    <div class="dest-full-card-img"
+                        style="background:linear-gradient(135deg,#c0392b,#e67e22);height:240px;display:flex;align-items:center;justify-content:center;font-size:5rem;">
+                        🕌</div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇲🇦</div>
+                        <h3>مراكش – المدينة الحمراء</h3>
+                        <p>جوهرة المغرب العربي بأسواقها الليلية العبقة ومعمارها الأندلسي الفاخر وحدائقها الخضراء
+                            الساحرة.</p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">تقليدي</span><span class="dest-tag">سوق</span><span
+                                class="dest-tag">تراثي</span><span class="dest-tag">عائلي</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">٨٥٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Egypt -->
+                <div class="dest-full-card reveal delay-2" data-cat="africa">
+                    <div class="dest-full-card-img"
+                        style="background:linear-gradient(135deg,#d4a017,#8B6914);height:240px;display:flex;align-items:center;justify-content:center;font-size:5rem;">
+                        🏛️</div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇪🇬</div>
+                        <h3>مصر – ثلاثة آلاف سنة من التاريخ</h3>
+                        <p>أهرامات الجيزة العظيمة، أبو الهول الأسطوري، معابد الأقصر، وشعاب مرسى علم المرجانية الخلابة.
+                        </p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">تاريخي</span><span class="dest-tag">حضارة</span><span
+                                class="dest-tag">غوص</span><span class="dest-tag">عائلي</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">٩٥٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saudi Arabia -->
+                <div class="dest-full-card reveal delay-3" data-cat="gulf africa">
+                    <div class="dest-full-card-img"
+                        style="background:linear-gradient(135deg,#1a5c2d,#0d3018);height:240px;display:flex;align-items:center;justify-content:center;font-size:5rem;">
+                        🕋</div>
+                    <div class="dest-full-card-info">
+                        <div class="dest-flag">🇸🇦</div>
+                        <h3>المملكة العربية السعودية – السياحة والتراث</h3>
+                        <p>العُلا وأحجارها المنحوتة، نيوم مدينة المستقبل، الدرعية التاريخية، وريادة الأعمال والترفيه.
+                        </p>
+                        <div class="dest-tags">
+                            <span class="dest-tag">تراثي</span><span class="dest-tag">عصري</span><span
+                                class="dest-tag">ترفيهي</span>
+                        </div>
+                        <div class="dest-footer">
+                            <div class="dest-price">١,٢٠٠ دت <small>/ شخص</small></div>
+                            <a href="contact.html" class="btn btn-primary"
+                                style="padding:8px 20px;font-size:0.85rem;">احجز الآن</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center" style="margin-top:48px;" class="reveal">
+                <p style="color:var(--text-muted);margin-bottom:16px;">عرض ٩ من أصل ٨٥+ وجهة متاحة</p>
+                <a href="contact.html" class="btn btn-gold btn-lg"><i class="fas fa-globe"></i> استفسر عن وجهة أخرى</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Regions -->
+    <section class="section-pad" style="background:var(--dark3);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-map"></i> المناطق الأكثر طلبًا</div>
+                <h2 class="section-title">ارحل إلى <span>أي مكان في العالم</span></h2>
+                <div class="divider"></div>
+            </div>
+            <div class="grid-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon">🏰</div>
+                    <h3>أوروبا</h3>
+                    <p>٢٤ دولة أوروبية: فرنسا، إيطاليا، إسبانيا، ألمانيا، البرتغال، النمسا، هولندا وغيرها</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏙️</div>
+                    <h3>الخليج العربي</h3>
+                    <p>دبي، أبوظبي، الدوحة، مسقط، الكويت، البحرين — مدن التقنية والترف والحضارة</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌏</div>
+                    <h3>آسيا والمحيط الهندي</h3>
+                    <p>تايلاند، بالي، المالديف، سريلانكا، سنغافورة، اليابان، ماليزيا وجزر الغروب</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌍</div>
+                    <h3>شمال إفريقيا والشرق</h3>
+                    <p>المغرب، مصر، الأردن، تونس، لبنان، سلطنة عُمان — تراث عميق وطبيعة خلابة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" style="background:var(--dark);">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="reveal">لم تجد وجهتك <span class="text-gold">المفضلة؟</span></h2>
+                <p class="reveal">تواصل مع مستشاري سفرنا وسنصمم لك رحلة خاصة إلى أي مكان في العالم.</p>
+                <div class="cta-actions reveal">
+                    <a href="contact.html" class="btn btn-gold btn-lg"><i class="fas fa-envelope"></i> اطلب تصميم
+                        رحلتك</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <img src="images/logo.png" alt="شعار وكالة الجنة"
+                                style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,168,76,0.4);" />
+                            <div>
+                                <div class="name">وكالة الجنة للأسفار</div>
+                                <div style="font-size:0.72rem;color:var(--gold);">AGENCE AL-JANNA VOYAGES</div>
+                            </div>
+                        </div>
+                        <p>وكالة سياحية تونسية معتمدة ومرخصة، نقدم منذ عام ٢٠١٠ أفضل الخدمات السياحية والرحلات الدولية
+                            من تونس إلى
+                            كل العالم بمعايير احترافية عالية.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> الوجهات</a></li>
+                            <li><a href="packages.html"><i class="fas fa-chevron-left"></i> الباقات</a></li>
+                            <li><a href="services.html"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                            <li><a href="blog.html"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>وجهاتنا</h4>
+                        <ul>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> باريس – فرنسا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> إسطنبول – تركيا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> دبي – الإمارات</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> المالديف</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> روما – إيطاليا</a></li>
+                            <li><a href="destinations.html"><i class="fas fa-chevron-left"></i> برشلونة – إسبانيا</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>تواصل معنا</h4>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الحبيب بورقيبة، الطابق الثالث، تونس العاصمة ١٠٠١</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 71 000 000 <br />+216 98 000 000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@aljanna-voyages.tn</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>الاثنين – الجمعة: ٨:٠٠ – ١٨:٠٠<br />السبت: ٩:٠٠ – ١٣:٠٠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© ٢٠٢٦ وكالة الجنة للأسفار. صُنع بـ <span class="heart">❤</span> في تونس</p>
+                <div class="footer-bottom-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الإلغاء</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+    <a href="https://wa.me/21698000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="js/main.js"></script>
+    <script>
+        const hbg = document.getElementById('hamburger'); const mNav = document.querySelector('.mobile-nav');
+        if (hbg) hbg.addEventListener('click', () => { hbg.classList.toggle('open'); mNav.classList.toggle('open'); });
+        // Filter logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('[data-cat]');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const f = btn.dataset.filter;
+                cards.forEach(c => {
+                    const cats = c.dataset.cat || '';
+                    const match = f === 'all' || cats.includes(f);
+                    c.style.opacity = match ? '1' : '0.3';
+                    c.style.transform = match ? '' : 'scale(0.97)';
+                    c.style.pointerEvents = match ? 'auto' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
